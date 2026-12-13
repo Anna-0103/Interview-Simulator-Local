@@ -1,0 +1,56 @@
+Chapter 1: The problem of black box AI
+0:000 secondsHow do you know if you can trust the results of an AI model? Let's say I've deployed a new AI model called "Fraud Detection".
+0:1414 secondsHere it is. You know what? I spent a lot of time on this model. It's got an input layer, an output layer, some hidden layers -- all connected together.
+0:2525 secondsNow, this model analyzes all of your transactions. And this AI model of mine has flagged one of your transactions
+0:3434 secondsfor a purchase of $100 at a coffee shop as potentially fraudulent.
+0:4242 secondsYou know, people can be fraudulent sometimes.
+0:4848 secondsNow, how confident can you be that my AI model is probably right and that this transaction should be denied or investigated further?
+0:5858 secondsWell, from the information I've given you, you can't possibly make that call. You don't know anything about my AI model.
+Chapter 2: Introducing explainable AI
+1:071 minute, 7 secondsIt's what's commonly referred to as a "black box". And that's just impossible to interpret.
+1:141 minute, 14 secondsYou have no idea what's going on in those calculations. But here's the kicker -- me, the guy who created this beautiful AI algorithm, well, I have no idea either.
+1:271 minute, 27 secondsYou see, when it comes to application of AI, not even the engineers or data scientists who create the algorithm
+1:351 minute, 35 secondscan fully understand or explain what exactly is happening inside them for a specific instance and result.
+1:441 minute, 44 secondsBut, thankfully, there is a solution to this problem. Actually, we have plenty of solutions to plenty of problems!
+1:521 minute, 52 secondsConsider subscribing to the IBM Technology Channel to hear about those.
+1:561 minute, 56 secondsBut the solution in this case, well, it's called Explainable AI, or XAI.
+2:052 minutes, 5 secondsAnd it allows us humans to understand how an AI model comes up with its results.
+2:142 minutes, 14 secondsAnd consequently build trust in those results.
+Chapter 3: Methods for implementing XAI
+2:192 minutes, 19 secondsNow the set up of XAI consists of three main methods -- the prediction accuracy and there's traceability.
+2:362 minutes, 36 secondsAnd these two methods, they address technology requirements. And then we have decision understanding.
+2:482 minutes, 48 secondsAnd decision understanding addresses human needs. Now, prediction accuracy is clearly an important component in how successful the use of AI is in everyday operation.
+2:592 minutes, 59 secondsBy running simulations and comparing XAI output to the results in the training dataset, we can figure out prediction accuracy.
+3:083 minutes, 8 secondsThe most popular technique used for this is called Local Interpretable Model-agnostic Explanations, or LIME,
+3:193 minutes, 19 secondswhich explains the prediction of classifiers by the machine learning algorithm.
+3:263 minutes, 26 secondsNow, traceability can limit the way decisions can be made, setting up a narrower scope for machine learning rules and features.
+3:343 minutes, 34 secondsOne traceability technique is called DeepLIFT.
+3:413 minutes, 41 secondsDeepLIFT stands for Deep Learning Important FeaTures,
+3:483 minutes, 48 secondswhich compares the activation of each neuron in the neural network to its reference neuron showing traceability links and dependencies.
+3:553 minutes, 55 secondsAnd then decision understanding is the, well, the human factor. There are no fancy measurements here.
+Chapter 4: Decision understanding
+4:014 minutes, 1 secondThis is all about educating and informing teams to overcome distrust in AI and helping them understand how the decisions were made.
+4:094 minutes, 9 secondsNow this can be presented to business users in the form of a dashboard.
+4:174 minutes, 17 secondsAnd, for example, here, a dashboard could show the primary factors why a transaction was flagged as fraudulent and the extent to which those factors influenced the decision.
+4:284 minutes, 28 secondsWas it the transaction amount? Was it the location where the transaction took place and so forth?
+4:344 minutes, 34 secondsAnd further, this dashboard can show the minimum changes that will be required for the AI to produce a different outcome.
+4:424 minutes, 42 secondsSo, if the transaction amount of, let's say, $100 was a significant factor, and we showed that in the dashboard -- how much lower would that amount have to be for the AI to have made a different decision?
+4:544 minutes, 54 secondsLet's say, flagged the transaction as non-fraudulent. But, you see, explainable AI is more than just building trust in the AI model.
+Chapter 5: Troubleshooting and improving
+5:035 minutes, 3 secondsIt's also about troubleshooting and improving model performance.
+5:085 minutes, 8 secondsIt allows us to investigate model behaviors through tracking model insights on deployment status, fairness, quality and drift -- because AI model's performance can indeed drift.
+5:215 minutes, 21 secondsAnd by that we mean, it can degrade over time, because production data differs from training data.
+5:295 minutes, 29 secondsBy using explainable AI, you can analyze your model and generate alerts when models deviate from the intended outcomes and perform inadequately.
+5:395 minutes, 39 secondsSuch as, well, a bunch of false positive fraud alerts. From there, analysts can understand what happened when deviations persist.
+5:485 minutes, 48 secondsAnd we've talked already about financial services as a use case.
+Chapter 6: Industry use cases and benefits
+5:565 minutes, 56 secondsBut there are plenty of use cases across many industries that we can apply this to. So, for example, let's consider healthcare.
+6:066 minutes, 6 secondsAnd with healthcare, XAI can accelerate diagnostics and image processing and streamline the pharmaceutical approval process.
+6:176 minutes, 17 secondsOr, how about in the field of criminal justice?
+6:236 minutes, 23 secondsWith criminal justice, XAI can accelerate resolutions on DNA analysis, or prison population analysis, or crime forecasting.
+6:336 minutes, 33 secondsExplainability can help developers ensure that the system is working as expected, meet regulatory standards, and even allow a person affected by a decision to challenge that outcome.
+6:466 minutes, 46 secondsSo, when I deny or approve that $100 transaction of yours, you can understand how I came to that decision.
+6:566 minutes, 56 secondsAnd perhaps I can also suggest where to find a more moderately priced coffee shop. And that's a wrap.
+Chapter 7: Conclusion and call to action
+7:047 minutes, 4 secondsAs you may have heard, we're on the lookout for new topics that are of interest to you. So, if you have topics in mind we could address in future videos, hit us up in the comments.
+7:157 minutes, 15 secondsThanks for watching. If you have any questions, please drop us a line below. And if you want to see more videos like this in the future, please Like and Subscribe.

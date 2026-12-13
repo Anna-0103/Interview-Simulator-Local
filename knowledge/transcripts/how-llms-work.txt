@@ -1,0 +1,42 @@
+Chapter 1: Introduction to LLMs
+0:000 secondsGPT, or Generative Pre-trained Transformer, is a large language model, or an LLM, that can generate human-like text.
+0:1010 secondsAnd I've been using GPT in its various forms for years.
+0:1515 secondsIn this video we are going to number 1, ask "what is an LLM?" Number 2, we are going to describe how they work.
+0:2626 secondsAnd then number 3, we're going to ask, "what are the business applications of LLMs?" So let's start with number 1, "what is a large language model?"
+Chapter 2: Foundation models
+0:3636 secondsWell, a large language model is an instance of something else called a foundation model.
+0:4949 secondsNow foundation models are pre-trained on large amounts of unlabeled and self-supervised data, meaning the model learns from patterns in the data in a way that produces generalizable and adaptable output.
+1:011 minute, 1 secondAnd large language models are instances of foundation models applied specifically to text and text-like things.
+1:091 minute, 9 secondsI'm talking about things like code. Now, large language models are trained on large datasets of text, such as books, articles and conversations.
+1:181 minute, 18 secondsAnd look, when we say "large", these models can be tens of gigabytes in size and trained on enormous amounts of text data.
+1:271 minute, 27 secondsWe're talking potentially petabytes of data here.
+1:311 minute, 31 secondsSo to put that into perspective, a text file that is, let's say, one gigabyte in size, that can store about 178 million words.
+1:441 minute, 44 secondsA lot of words just in one Gb. And how many gigabytes are in a petabyte?
+1:511 minute, 51 secondsWell, it's about 1 million. Yeah, that's truly a lot of text.
+1:591 minute, 59 secondsAnd LLMs are also among the biggest models when it comes to parameter count.
+2:042 minutes, 4 secondsA parameter is a value the model can change independently as it learns, and the more parameters a model has, the more complex it can be.
+2:112 minutes, 11 secondsGPT-3, for example, is pre-trained on a corpus of actually 45 terabytes of data, and it uses 175 billion ML parameters.
+2:252 minutes, 25 secondsAll right, so how do they work? Well, we can think of it like this.
+Chapter 3: How LLMs work
+2:302 minutes, 30 secondsLLM equals three things: data, architecture, and lastly, we can think of it as training.
+2:442 minutes, 44 secondsThose three things are really the components of an LLM. Now, we've already discussed the enormous amounts of text data that goes into these things.
+2:532 minutes, 53 secondsAs for the architecture, this is a neural network and for GPT that is a transformer.
+3:033 minutes, 3 secondsAnd the transformer architecture enables the model to handle sequences of data like sentences or lines of code.
+3:093 minutes, 9 secondsAnd transformers are designed to understand the context of each word in a sentence by considering it in relation to every other word.
+3:173 minutes, 17 secondsThis allows the model to build a comprehensive understanding of the sentence structure and the meaning of the words within it.
+3:233 minutes, 23 secondsAnd then this architecture is trained on all of this large amount of data.
+3:293 minutes, 29 secondsNow, during training, the model learns to predict the next word in a sentence. So, "the sky is..." it starts off with a with a random guess, "the sky is bug".
+3:413 minutes, 41 secondsBut with each iteration, the model adjusts its internal parameters to reduce the difference between its predictions and the actual outcomes.
+3:503 minutes, 50 secondsAnd the model keeps doing this gradually improving its word predictions until it can reliably generate coherent sentences.
+3:573 minutes, 57 secondsForget about "bug", it can figure out it's "blue".
+4:024 minutes, 2 secondsNow, the model can be fine tuned on a smaller, more specific dataset Here the model refines its understanding to be able to perform this specific task more accurately.
+4:134 minutes, 13 secondsFine tuning is what allows a general language model to become an expert at a specific task. OK, so how does this all fit into number 3, business applications?
+Chapter 4: Business applications
+4:234 minutes, 23 secondsWell, for customer service applications, businesses can use LLMs to create intelligent chatbots that can handle a variety of customer queries, freeing up human agents for more complex issues.
+4:374 minutes, 37 secondsAnother good field, content creation.
+4:404 minutes, 40 secondsThat can benefit from LLMs which can help generate articles, emails, social media posts, and even YouTube video scripts.
+4:494 minutes, 49 secondsHmm, there's an idea. Now, LLMs can even contribute to software development.
+4:574 minutes, 57 secondsAnd they can do that by helping to generate and review code. And look, that's just scratching the surface.
+5:035 minutes, 3 secondsAs large language models continue to evolve, we're bound to discover more innovative applications. And that's why I'm so enamored with large language models.
+5:145 minutes, 14 secondsIf you have any questions, please drop us a line below.
+5:175 minutes, 17 secondsAnd if you want to see more videos like this in the future, please like and subscribe. Thanks for watching.

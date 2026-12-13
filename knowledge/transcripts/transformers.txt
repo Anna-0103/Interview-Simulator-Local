@@ -1,0 +1,45 @@
+Chapter 1: Introduction to GPT-3
+0:011 secondNo, it's not those transformers. But they can do some pretty cool things, let me show you. So why did the banana across the road?
+0:1212 secondsBecause it was sick of being mashed! Yeah, I'm not sure I quite get that one. And that's because it was created by a computer.
+0:2222 secondsI literally asked it to tell me a joke. And this is what it came up with.
+0:2727 secondsSpecifically, I used a GPT-3, or a generative pre-trained transformer model.
+0:3535 secondsThe 3 here means that this is the third generation.
+0:3939 secondsGPT-3 is an autoregressive language model that produces text that looks like it was written by a human.
+0:4747 secondsGPT-3 can write poetry, craft emails and evidently come up with its own jokes. Off you go.
+0:5555 secondsNow, while our banana joke isn't exactly funny, it does fit the typical pattern of a joke with a set-up and a punch line and sort of, kind of makes sense.
+1:041 minute, 4 secondsI mean, who wouldn't cross the road to avoid getting mashed? But look, GPT-3 is just one example of a transformer.
+Chapter 2: How Transformers Work
+1:171 minute, 17 secondsSomething that transforms from one sequence into another. And language translation is just a great example.
+1:261 minute, 26 secondsPerhaps we want to take our sentence of,
+1:301 minute, 30 seconds"Why did the banana cross the road?",
+1:401 minute, 40 secondsand we want to take that English phrase and translate it into French.
+1:481 minute, 48 secondsWell, transformers consist of two parts. There is an encoder, and there is a decoder.
+2:032 minutes, 3 secondsThe encoder works on the input sequence, and the decoder operates on the target output sequence.
+Chapter 3: Sequence to Sequence Learning
+2:162 minutes, 16 secondsNow, on the face of it, translation seems like little more than just like a basic lookup task, so convert the "why" here in our English sentence to the French equivalent, "pourquoi".
+2:302 minutes, 30 secondsBut of course, language translation doesn't really work that way. Things like word order and turns of phrase often mix things up.
+2:402 minutes, 40 secondsAnd the way Transformers work is through sequence-to-sequence learning where the Transformer takes a sequence of tokens,
+2:482 minutes, 48 secondsin this case words in a sentence, and predicts the next word in the output sequence.
+2:552 minutes, 55 secondsIt does this through iterating through encoder layers, so the encoder generates encodings
+3:013 minutes, 1 secondthat define which part of the input sequence are relevant to each other and then passes these encodings to the next encoder layer.
+3:093 minutes, 9 secondsThe decoder takes all of these encodings and uses their derived context to generate the output sequence.
+3:173 minutes, 17 secondsNow, transformers are a form of semi-supervised learning.
+Chapter 4: Attention Mechanisms
+3:303 minutes, 30 secondsBy "semi-supervised", we mean that they are pre-trained in an unsupervised manner with a large, unlabeled data set,
+3:393 minutes, 39 secondsand then they're fine tuned through supervised training to get them to perform better.
+3:463 minutes, 46 secondsNow, in previous videos, I've talked about other machine learning algorithms that handle sequential input like natural language. For example, there are recurrent neural networks, or RRNs.
+3:573 minutes, 57 secondsWhat makes Transformers a little bit different is that they do not necessarily process data in order.
+4:044 minutes, 4 secondsTransformers use something called an attention mechanism.
+4:124 minutes, 12 secondsAnd this provides context around items in the input sequence, so rather than starting our translation with the word "why" because it's at the start of the sentence,
+4:214 minutes, 21 secondsthe Transformer attempts to identify the context that bring meaning in each word in the sequence.
+4:274 minutes, 27 secondsAnd it's this attention mechanism that gives Transformers a huge leg up over algorithms like RNN that must run in sequence.
+4:354 minutes, 35 secondsTransformers run multiple sequences in parallel. And this vastly speeds up training times.
+Chapter 5: Applications and Future
+4:464 minutes, 46 secondsSo beyond translations, what can Transformers be applied to? Well, document summaries, they're another great example.
+4:534 minutes, 53 secondsYou can like feed in a whole article as the input sequence and then generate an output sequence that's going to really just be a couple of sentences that summarize the main points.
+5:065 minutes, 6 secondsTransformers can create whole new documents of their own, for example, like write a whole blog post.
+5:115 minutes, 11 secondsAnd beyond just language, Transformers have done things like learn to play chess and perform image processing that even rivals the capabilities of convolutional neural networks.
+5:235 minutes, 23 secondsLook, Transformers are a powerful, deep learning model, and thanks to how the attention that mechanism can be parallelized, are getting better all the time.
+5:315 minutes, 31 secondsAnd who knows? Pretty soon, maybe they'll even be able to pull off banana jokes that are actually funny.
+5:405 minutes, 40 secondsIf you have any questions, please drop us a line below, and if you want to see more videos like this in the future, please like and subscribe.
+5:475 minutes, 47 secondsThanks for watching.

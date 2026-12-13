@@ -1,0 +1,78 @@
+Chapter 1: Introduction to LRMs
+0:000 secondsYou already know large language models or LLMs. They predict the
+0:066 secondsnext token in a sequence, using a statistical pattern matching technique to crank out human
+0:1212 secondslike text. There's also LRMs, large reasoning models,
+0:1919 secondsand they go a bit further. They think before they talk. Now, give LLM a prompt
+0:2626 secondsand it will projectile predict whatever word statistically fits, next it will
+0:3333 secondsoutput a token and then another token, and then another token
+0:4040 secondsand LRMs, they still do that too. But they first they sketch out
+0:4646 secondsa plan. They weigh options and they double check calculations in a sandbox before building their
+0:5353 secondsresponse. So before they start outputting tokens, they will plan, they will evaluate
+0:5959 secondswhat comes back and eventually that will lead to an answer. and
+1:061 minute, 6 secondsthose extra steps, they can matter. Now, if your question is to write a fun social
+Chapter 2: LLMs vs LRMs
+1:131 minute, 13 secondsmedia post, well then LLMs reflex is usually fine. But if your question is
+1:201 minute, 20 secondsdebug this gnarly stack trace, or perhaps its trace my cash flow through four different shell
+1:271 minute, 27 secondscompanies? Well, reflex isn't enough. The LRMs internal chain of thought lets it test
+1:331 minute, 33 secondshypotheses and discard dead ends and land on a reasoned answer, rather than just following a
+1:391 minute, 39 secondsstatistically likely pattern. Now, of course, this doesn't come for free. It costs inference time and
+1:451 minute, 45 secondsGPU dollars each extra pass through the network, each self-check, each search branch. It all adds
+1:521 minute, 52 secondslatency and processing time. So LRMs they buy you deeper reasoning at the
+1:591 minute, 59 secondscost of a longer, pricier think. So how do you build one of these thinking
+Chapter 3: Training Reasoning Models
+2:062 minutes, 6 secondsmachines? Well, an LRM usually builds upon an existing LLM that has undergone
+2:132 minutes, 13 secondsa set of massive pre-training. So this is the stage where we
+2:202 minutes, 20 secondsteach a model about the world. So billions of web pages, books, code, repos and the
+2:272 minutes, 27 secondslike. And this gives it language skills and a a broad knowledge base. And then
+2:332 minutes, 33 secondsafter the pre-training an LRM undergoes specialized reasoning focused tuning. So
+2:402 minutes, 40 secondswe're now going to fine tune the model specifically to provide
+2:472 minutes, 47 secondsreasoning capabilities. So an LRM, it's fed curated data sets of logic puzzles and
+2:532 minutes, 53 secondsmulti-step math problems and tricky coding tasks. And each one of these examples comes with a full
+2:592 minutes, 59 secondschain of thought answer key, and the model learns to show its work. So it basically starts
+3:063 minutes, 6 secondswith a problem that its been given. And from that problem, its job is to come up with
+3:133 minutes, 13 secondsa plan for a solution. Once it's come up with a plan, it needs to execute that plan, which will be
+3:203 minutes, 20 secondsin multiple steps. So we might go to step one, step two, and so forth. And then
+3:263 minutes, 26 secondsultimately the model needs to arrive at a solution. It's learning to
+3:333 minutes, 33 secondsreason. Then we let the model loose trying to solve some fresh problems of its own. And that's where it goes through a process of reinforcement learning.
+3:473 minutes, 47 secondsNow, that uses a reward system where either humans through reinforcement learning from
+3:533 minutes, 53 secondshuman feedback. So RLHF, they give thumbs up or thumbs down for each
+4:004 minutesone of these steps as they're written. Or the reinforcement learning can come from smaller
+4:074 minutes, 7 secondsmodels that are really judging models like process reward models and process
+4:144 minutes, 14 secondsreward models. Judge each step of a reasoning chain is good or as bad. And the reasoning
+4:204 minutes, 20 secondsmodel learns via this reinforcement learning to generate sequences of thoughts that maximize
+4:274 minutes, 27 secondsthese thumbs up rewards, ultimately improving its logical coherence. Now, there are some other
+4:334 minutes, 33 secondstraining methods that can be used as well. For example, we might choose to use something called
+4:404 minutes, 40 secondsdistillation to train the model further. And that's where we have a larger teacher model
+4:474 minutes, 47 secondsthat's used to generate reasoning traces. And then those reasoning steps are used to train a smaller
+4:524 minutes, 52 secondsmodel or a newer model on those traces. So basically, if the advanced teacher model can solve
+4:594 minutes, 59 secondsa puzzle by thinking through a solution, that solution path can then be added to the training
+5:055 minutes, 5 secondsdata of the new LRM model. And the result of all of this is a model that can plan, that can verify,
+5:125 minutes, 12 secondsand that can explain. Ready to finally make sense of those shell company cash flows. So
+5:195 minutes, 19 secondsthe LRM is trained to think. And now the question is how much thinking time do you give it at
+5:255 minutes, 25 secondsruntime? Well, that's a question all about inference time or test time, as it sometimes
+Chapter 4: Inference Time Behavior
+5:315 minutes, 31 secondscalled compute. This is what happens every time you ask a question. And different questions can be
+5:385 minutes, 38 secondsassigned different amounts of thinking time. So debug my stack trace. That might get a good amount
+5:445 minutes, 44 secondsof compute allowance while write a fine caption. That kind of gets the budget version where the model just goes through one quick pass, and during extended inference time, a model may run
+5:555 minutes, 55 secondsmultiple chains of thought. Then it might vote on the best one. It might backtrack with a tree
+6:016 minutes, 1 secondsearch if it hits a dead end, and it might call external stuff like a a calculator or a database,
+6:066 minutes, 6 secondsor a code sandbox for spot checks and each extra pass through the model, well, it comes
+6:136 minutes, 13 secondsat a cost. It comes at a cost of more compute that is needed. It comes at
+6:206 minutes, 20 secondsa cost of how long you're going to be waiting for a response with higher latency. But hopefully this all does come also with an increase in accuracy, higher accuracy.
+6:346 minutes, 34 secondsSo is this accuracy up arrow worth the cost to get it? Well it
+6:406 minutes, 40 secondsdepends on the problem you're trying to solve. Now on the positive side, an LRM offers
+Chapter 5: Pros and Cons of LRMs
+6:476 minutes, 47 secondscomplex reasoning. LRMs excel are tasks that require multi-step logic planning or abstract
+6:546 minutes, 54 secondsreasoning. They also offer improved decision making because LRMs can internally
+7:017 minutes, 1 secondverify and deliberate, which means that answers tend to be a bit more nuanced and hopefully more
+7:067 minutes, 6 secondsaccurate and LRMs they usually require less in the way of prompt engineering. We don't need
+7:137 minutes, 13 secondsto sprinkle in magic words in our prompting like, let's think step by step because the
+7:207 minutes, 20 secondsmodel already does it. That's less prompt hackery, but you might be better off with a
+7:277 minutes, 27 secondsregular LLM or just a smaller model overall in some situations, because as I've mentioned, there
+7:337 minutes, 33 secondsis that higher computational cost. That means more VRAM, more energy. Higher invoice price from your cloud provider. And then there's also the increase in latency.
+7:467 minutes, 46 secondsSlower replies while the model stops to think. Although I'm endlessly kind of
+7:537 minutes, 53 secondsamused by reading those replies, the model's thinking steps as it works through building a
+7:587 minutes, 58 secondsresponse. But that's probably just me. So. So look with LRMs, AI models are no
+8:048 minutes, 4 secondslonger just spewing language out at you as fast as they can predict the next word in a sentence,
+8:098 minutes, 9 secondsthey are taking time to think through responses. And today the most intelligent models,
+8:168 minutes, 16 secondsthe ones scoring highest on AI benchmarks, well, they tend to be the reasoning models the LRMs.

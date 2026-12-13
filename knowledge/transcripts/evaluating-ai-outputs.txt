@@ -1,0 +1,60 @@
+Chapter 1: Introduction to LLM judging
+0:000 secondsHow can you evaluate all of the texts that AI spits out?
+0:033 secondsTraditional metrics might not cut it for your task, and manual labeling takes a really long time.
+0:099 secondsEnter LLM as a judge or LLMs judging other LLM outputs.
+0:1414 secondsIf you've ever manually tried labeling hundreds of outputs, whether it be chatbot replies or summaries, you know that it's a lot of work.
+0:2424 secondsNow imagine an AI that can scale, adapt and explain its judgments. In this video, we're going to look at how LLMs evaluate outputs.
+0:3434 secondsThe video's gonna be split into three parts: LLM-as-a-judge strategies, some benefits of using LLM as a judge and some drawbacks.
+Chapter 2: Evaluation strategies
+0:4242 secondsWhen it comes to reference-free evaluation, there are two main ways to leverage LLM as a judge.
+0:4747 secondsFirst, we have direct assessment, in which you design a rubric.
+0:5656 secondsAnd we also have pairwise comparison, in which you ask the model: which option is better, A or B?
+1:041 minute, 4 secondsLet's start with direct assessment.
+1:071 minute, 7 secondsSuppose you're evaluating a bunch of outputs, summaries for coherence and clarity.
+1:121 minute, 12 secondsIf you're using direct assessment, this hinges on designing a rubric.
+1:171 minute, 17 secondsSo you might design a rubric where you ask: is this summary clear and coherent? With two different options.
+1:231 minute, 23 secondsYes, the summary is clear. No, the summary is not clear.
+1:271 minute, 27 secondsEach of your outputs will be evaluated based on the rubric that you've designed. Now let's talk about pairwise comparison.
+1:351 minute, 35 secondsIn pairwise comparison, your focus is on comparing two different outputs instead of assigning a standalone label like in direct assessment.
+1:421 minute, 42 secondsSo in the clarity case, or if your focus is on clarity, you're asking the model: which of these outputs is better?
+1:491 minute, 49 secondsOption A or option B? In the case where there's multiple outputs, you can then use a ranking algorithm to create a ranking of the overall comparisons.
+1:581 minute, 58 secondsWhich of these strategies is better for the task you're trying to accomplish? Well, our user research on the newly open-sourced framework
+Chapter 3: Strategy selection analysis
+2:062 minutes, 6 secondsEvalAssist showed that about half of the participants prefer direct assessment for their ability to be clear and have control over their rubric.
+2:132 minutes, 13 secondsAbout a quarter preferred pairwise comparison, especially for subjective tasks.
+2:192 minutes, 19 secondsAnd the remainder of the participants preferred a combined approach using direct assessment for compliance, and then leveraging the ranking algorithm that comes with the pairwise comparison to select the best output.
+2:302 minutes, 30 secondsUltimately, the choice was both task- and user- dependent. Now, for some reasons why you might want to use LLM as a judge.
+Chapter 4: Benefits of AI evaluation
+2:382 minutes, 38 secondsFirst it scales.
+2:402 minutes, 40 secondsIf you're generating hundreds or even thousands of outputs with a variety of models and prompts, you probably don't want to evaluate them all by hand. LLM
+2:502 minutes, 50 secondsas a judge can handle that volume and give you feedback and evaluations in a structured way in a quick manner.
+2:572 minutes, 57 secondsSecond, LLM as a judge is also really flexible. Traditional modes of evaluation are really rigid. Rigid.
+3:053 minutes, 5 secondsSo let's say you build a rubric, and you start evaluating a bunch of your outputs.
+3:113 minutes, 11 secondsAs you see more data, it is really normal for your criteria to start shifting, and you might want to make changes to your rubric. LLM as a judge helps with the criteria-refinement process.
+3:213 minutes, 21 secondsYou can refine your prompts and be really flexible in your evaluations. And lastly, there's nuance.
+3:293 minutes, 29 secondsTraditional metrics like blue and rouge focus on word overlap, which is nice if you have a reference.
+3:373 minutes, 37 secondsBut what if you don't have a reference? What if you want to ask a question like, is my output natural?
+3:423 minutes, 42 secondsDoes it sound human? LLM as a judge lets you do these evaluations on more subjective outputs without a reference.
+3:503 minutes, 50 secondsBut of course, there are drawbacks to using LLM as a judge.
+Chapter 5: Drawbacks and biases
+3:543 minutes, 54 secondsJust like humans, LLM have their blind spots and these are represented through different types of biases.
+4:024 minutes, 2 secondsFor example, there's positional bias.
+4:044 minutes, 4 secondsAnd this means that an LLM will continue to favor an output, even if the content is not necessarily better. So,
+4:124 minutes, 12 secondslet's say, in the pairwise comparison case, you're asking the model: which is better option A or option B?
+4:184 minutes, 18 secondsAnd it continuously favors option A regardless of what is represented by option A. This means that it is expressing positional bias.
+4:274 minutes, 27 secondsThere's also verbosity bias, and this happens when an evaluator
+4:334 minutes, 33 secondscontinuously favors output that is longer regardless of its output.
+4:384 minutes, 38 secondsAgain, the longer output can be repetitive or go off track, but the model will continuously favor it because it sees length as quality.
+4:484 minutes, 48 secondsThis is verbosity bias.
+4:504 minutes, 50 secondsThere's also the case where a model might favor an output because it recognizes that it created the output. This is called self-enhancement bias.
+4:594 minutes, 59 secondsSo let's say you have a bunch of different outputs from different models.
+5:025 minutes, 2 secondsAnd a model continuously favors an output that it created itself, and the content is not necessarily better. This is self-enhancement bias.
+5:105 minutes, 10 secondsAnd so these sort of biases can skew skew your results.
+Chapter 6: Conclusion and best practices
+5:145 minutes, 14 secondsFor example, a model can favor an output because it's longer or because it's in a particular position. But it's not necessarily better.
+5:225 minutes, 22 secondsBut good frameworks are built to sort of catch these mistakes.
+5:275 minutes, 27 secondsFor example, you can run positional swaps and see if the judgment changes.
+5:325 minutes, 32 secondsFor example, changing one thing from position A to position B and seeing if the model's output selection for which, which is the best output changes.
+5:415 minutes, 41 secondsBias in LLMs doesn't mean that the system is completely broken. It just means that you need to stay vigilant.
+5:475 minutes, 47 secondsSo if you're tired of manually evaluating output, LLM as a judge might be a good option for scalable, transparent and nuanced evaluation.
+

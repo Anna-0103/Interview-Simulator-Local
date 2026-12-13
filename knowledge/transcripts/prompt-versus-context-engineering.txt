@@ -1,0 +1,72 @@
+Chapter 1: Defining prompt and context
+0:000 secondsI think by now most of us are familiar with the term prompt engineering.
+0:055 secondsIt's the process of crafting the input text used to prompt a large language model, including instructions and examples and formatting cues. It's
+0:1111 secondswhat steers the LLM's behavior and output. Now, context engineering, on the other hand,
+0:1919 secondsis the broader discipline of programmatically assembling everything the LLM sees during inference.
+0:2424 secondsNow that includes prompts, but also retrieve documents and memory and tools—everything needed to deliver accurate responses. So,
+0:3434 secondsto demonstrate the difference, let me introduce you to an agentic AI model that I like to call Graeme.
+Chapter 2: Agentic AI demonstration
+0:4141 secondsSecret Agent Graeme.
+0:4444 secondsAgent Graeme specializes in travel booking. So, if I send Graeme this prompt, "Book me a hotel in Paris
+0:5151 secondsfor the DevOps conference next month," well, the agent responds with "Sure thing.
+0:5656 secondsThe Best Western Paris Inn has great wifi and free parking. It's booked." Cool.
+1:021 minute, 2 secondsBut the only trouble is the Best Western is located in Paris, Kentucky, and that DevOps conference is in Paris, France.
+1:091 minute, 9 secondsNow, you could argue that that's a failing of prompt engineering.
+1:141 minute, 14 secondsI wasn't specific on the location. But it could also be seen as a failing of context engineering
+1:211 minute, 21 secondsbecause if Agent Graeme here was just a little smarter, well, they could have used a tool to check my calendar or look up the conference online to find the right location.
+1:301 minute, 30 secondsSo ... so let's try again with a follow-up prompt. My conference is in Paris, France.
+1:381 minute, 38 seconds€900 a night. Ritz booked. Champagne. Breakfast included.
+1:421 minute, 42 secondsWell, uh, wish me luck getting that one approved through my company expense reimbursement system.
+1:471 minute, 47 secondsBut Graeme here can't really be blamed for that one because I didn't provide sufficient context.
+1:541 minute, 54 secondsI should have made my company's travel policy available to the agent.
+1:581 minute, 58 secondsPerhaps there's a JSON file specifying things like maximum permissible hotel rates for the area.
+2:032 minutes, 3 secondsSo, prompt engineering—that's the craft of wording the instruction itself.
+2:082 minutes, 8 secondsAnd context engineering is the system-level discipline of providing the model with what it needs to plausibly accomplish the task.
+2:162 minutes, 16 secondsSo let's take a look at these two terms a bit closer.
+Chapter 3: Prompt engineering techniques
+2:192 minutes, 19 secondsAnd we'll start with the key techniques that make prompt engineering effective. Now this is part art, part science.
+2:282 minutes, 28 secondsBut there are several prompt engineering techniques that are now widely adopted. So, take for example, role assignment.
+2:372 minutes, 37 secondsThis tells the LLM who it should be.
+2:402 minutes, 40 secondsSo, you are a senior Python developer reviewing code for security vulnerabilities. Well, that produces vastly different outputs than a more generic code review request.
+2:512 minutes, 51 secondsThe model adopts the expertise, the vocabulary and the concerns of that persona that we asked for. Uh ... another good technique
+3:003 minutescomes down to few shot examples. So, this is show, don't just tell. So, providing 2 or 3 examples of input/output pairs ...
+3:103 minutes, 10 secondsthat helps the model understand your exact format and style requirements.
+3:153 minutes, 15 secondsSo, if you want JSON output with specific field names, well, show it. Show it in the examples. Now,
+3:233 minutes, 23 secondsbefore we had reasoning models trained on reinforcement learning, a pretty popular prompt engineering
+3:303 minutes, 30 secondstechnique was called COT or chain of thought prompting.
+3:363 minutes, 36 secondsNow this forces the model to show its work. Adding "let's think step by step" or "explain your reasoning"—that prevents the LLM from jumping to conclusions.
+3:463 minutes, 46 secondsAnd it's particularly powerful for complex reasoning tasks.
+3:503 minutes, 50 secondsAnd then another technique is called constraint setting.
+3:553 minutes, 55 secondsHere you define boundaries explicitly. So, "limit your response to only 100 words" or "only use information from the provided context".
+4:044 minutes, 4 secondsAnd that helps prevent the model from going off on tangents.
+4:084 minutes, 8 secondsContext engineering—that helps build dynamic, agentic systems to orchestrate the entire agentic environment.
+Chapter 4: Context engineering components
+4:164 minutes, 16 secondsAnd let's take a look at some of the components of that. Well, agentic AI. First of all, it needs memory.
+4:244 minutes, 24 secondsAnd memory management can be thought of in two forms. So there's short-term memory ... that
+4:324 minutes, 32 secondsmight involve summarizing long conversations to stay within context windows so that past conversations are not forgotten.
+4:384 minutes, 38 secondsAnd then there's also long-term memory, and that uses vector databases to retrieve things like user preferences and past trips and learned patterns.
+4:484 minutes, 48 secondsThen there is state management. Now, this says where are we in a multi-step process? So,
+4:574 minutes, 57 secondsif an agent is booking a complete trip—the flight, the hotel, the ground transportation, all of it— well, the agent needs to maintain state across these operations.
+5:065 minutes, 6 secondsDid the flight booking succeed?
+5:085 minutes, 8 secondsWhat's the arrival time for scheduling the airport transfer? Stuff like that.
+5:125 minutes, 12 secondsSo, state ensures that the agent doesn't lose context mid task. Now,
+5:185 minutes, 18 secondsanother important component is retrieval augmented generation or RAG, that connects an agent to dynamic knowledge sources.
+5:295 minutes, 29 secondsSo, RAG uses hybrid search which combines semantic and keyword matching based on context.
+5:365 minutes, 36 secondsSo, when retrieving your company's travel policy, RAG isn't returning the entire travel policy document.
+5:435 minutes, 43 secondsThere's a lot of stuff that's just kind of irrelevant to the context in there.
+5:475 minutes, 47 secondsSo instead, it's picking out the relevant sections and the relevant exceptions and returning only those contextually relevant parts back to the agent.
+5:585 minutes, 58 secondsAnd agents also need access to tools so they can actually go out and do stuff.
+Chapter 5: Tools and dynamic prompts
+6:066 minutes, 6 secondsSo LLMs by themselves, they can't check real databases or call APIs or execute code.
+6:126 minutes, 12 secondsIt's tools that bridge that gap, and a tool might query a SQL database, or it might fetch live pricing data, it might deploy infrastructure.
+6:216 minutes, 21 secondsAnd where context engineering comes in is in defining the interfaces that guide the LLM toward the correct usage. And tool descriptions—
+6:306 minutes, 30 secondsthey specify what the tool does, when to use it, and what constraints apply. And prompt engineering? Well, actually we should include that as well
+6:396 minutes, 39 secondsbecause that is also part of context engineering.
+6:446 minutes, 44 secondsYou can take a base written prompt like "analyze security logs for anomalies".
+6:506 minutes, 50 secondsYou can take that as your prompt and then at runtime, inject the prompt with current context, like recent alerts and known false positives.
+6:586 minutes, 58 secondsAnd all of those variables in the prompt, they get populated from the states and the memory and the RAG
+7:047 minutes, 4 secondsretrievals. So, that final prompt might be 80% dynamic content from there and 20% static instructions. So, prompt engineering ... it gives you better questions.
+Chapter 6: Conclusion and recap
+7:157 minutes, 15 secondsContext engineering—that gives you better systems when you combine them properly. Hotel booked. Paris, France.
+7:237 minutes, 23 secondsUnder budget. Near the venue. Excellent. Thank you, Agent Graeme. Pending approval from your manager, HR and finance.
+7:307 minutes, 30 secondsEstimated approval time: 6 to 8 weeks. Uh, the conference is in two weeks. Have you tried prompt engineering your manager?

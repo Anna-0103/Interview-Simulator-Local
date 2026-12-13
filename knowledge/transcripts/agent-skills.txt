@@ -1,0 +1,95 @@
+Chapter 1: The problem with AI agents
+0:000 secondsWhat are AI agent skills and  why have they become an open   standard adopted by practically  every major AI coding platform?
+0:099 secondsWell, because skills address a  specific problem with agents.
+0:1414 secondsNow AI agents, they're pretty good reasoners and   LLMs or large language models  already know a lot of facts.
+0:2424 secondsThey can tell you about Kubernetes  architecture or the the history of SQL   or the airspeed velocity of an unladen swallow,  that part is covered but they lack something.
+0:3636 secondsThey lack procedural knowledge.
+0:4141 secondsThe stuff that's specific to  how work actually gets done,  
+0:4747 secondslike let's say a 47-step workflow for  generating a compliant financial report.
+0:5757 secondsYeah, that would be fun.
+0:5959 secondsAn AI agent that is running a  large language model when it   encounters a task like generating this  report, it basically has two options.
+1:121 minute, 12 secondsEither somebody needs to prompt it with every  single step, all 47 of them, and they need   to do that every time, or worse still, the  agent is just going to take a guess at it.
+1:261 minute, 26 secondsNow a skill is how you actually  add in that procedural knowledge  
+1:341 minute, 34 secondsinto the agent and the format of a  skill is almost comically simple.
+1:411 minute, 41 secondsIt's simply a skill.md file. That's a markdown file in a folder.
+Chapter 2: Defining an agent skill
+1:501 minute, 50 secondsSo let me draw out what a  skill actually looks like. So at the top.
+1:581 minute, 58 secondsSkill.md file is some YAML front letter.
+2:042 minutes, 4 secondsSo let's have a look at what  is defined in the front letter? Well, at a minimum, there are two things.
+2:132 minutes, 13 secondsSo there is a name and there is description.
+2:212 minutes, 21 secondsThese are the two mandatory fields.
+2:242 minutes, 24 secondsNow the name identifies the skill,   the description that tells the agent what  this skill does and when it should be used.
+2:352 minutes, 35 secondsNow this description is pretty important  because it's the trigger condition that  
+2:422 minutes, 42 secondstells agent exactly when this skill applies,  so maybe the skill name is PDF Builder.
+2:502 minutes, 50 secondsAnd the description here that says something like,  use this when the user asks to extract a PDF.
+2:572 minutes, 57 secondsNow there are some other fields you can put  into the front matter like author and version,   but it's name and description that are mandatory.
+3:053 minutes, 5 secondsNow below the front mater, we also have a field. Now these are the actual instructions.
+3:163 minutes, 16 secondsThese are the step-by-step workflows, the  rules, the examples of input and output,   whatever the agent needs to know to do the job.
+3:233 minutes, 23 secondsAnd it's just written in plain markdown. And then the skill folder can contain  some optional folders as well.
+3:323 minutes, 32 secondsSo you don't have to have  these, but you can add them. One of those optional folders is the scripts.
+3:423 minutes, 42 secondsAnd this has executable JavaScript or Python  or bash that the agent can actually run.
+3:513 minutes, 51 secondsThere's also a references directory that  contains additional documentation that   gets loaded if the agent determines it needs it.
+4:024 minutes, 2 secondsAnd finally, the other optional  directory is the assets directory   that contains static resources  like templates and data files.
+4:124 minutes, 12 secondsThat's what an agent skill looks like, but  agents can have lots of skills defined for them.
+4:204 minutes, 20 secondsSo what happens when there are  like hundreds of these skills?
+4:254 minutes, 25 secondsLoading all of them into the LLM  context window at startup would   blow through the token budget before  anyone even gets to ask a question.
+Chapter 3: Efficient skill execution
+4:344 minutes, 34 secondsSo skills use something  called progressive disclosure.
+4:414 minutes, 41 secondsAnd progressive disclosure works in three tiers. So tier one is metadata only, and that applies.
+4:534 minutes, 53 secondsSo at startup, the agent loads just the  name and description from each skill. So that's just a handful of tokens per skill.
+5:015 minutes, 1 secondSo even if there are a hundred skills installed,  the overhead isn't gonna fill the context window.
+5:075 minutes, 7 secondsAnd this is kind of essentially  akin to a skills table of contents. Now tier two, this relates  to the full instructions.
+5:175 minutes, 17 secondsWhen the agent sees a request that  matches this skill's description,   it reads the complete skill.md body into context.
+5:265 minutes, 26 secondsAnd this tells the agent what to  do, the skill we are teaching it.
+5:315 minutes, 31 secondsAnd that identification, the matching  of a given requirement for a task to   the skill available is something that  happens through the LLM's own reasoning.
+5:415 minutes, 41 secondsThe model decides when it  can make use of the skill,   which is why a good skill  description is so important.
+5:505 minutes, 50 secondsThen tier three, that's  these optional folders here. So these are the resources that maps to the  scripts and references and the assets folders.
+6:006 minutesAnd they only get loaded when a  specific task actually needs them. So the agent starts with a lightweight  index of everything it can do.
+6:096 minutes, 9 secondsThat's the name and description.
+6:116 minutes, 11 secondsIt pulls in the detailed instructions  when they're relevant, the body,   based on matching the trigger condition.
+6:186 minutes, 18 secondsAnd it grabs resources only at the point of need. Now skills bring a type of knowledge to agents.
+Chapter 4: Skills vs. other methods
+6:266 minutes, 26 secondsThere are several ways to  incorporate knowledge into an agent. So let's just briefly compare them  because they handle different things.
+6:346 minutes, 34 secondsAnd the first one I just want to mention is MCP. That's Model Context Protocol.
+6:426 minutes, 42 secondsWhat sort of knowledge does MCP give you? Gives you tool access.
+6:476 minutes, 47 secondsIt gives agents the ability to call out to  external APIs and to interact with services.
+6:536 minutes, 53 secondsMCP is about what the agent can reach,   but it doesn't tell the agent when to  reach for it or what to do once it has.
+7:037 minutes, 3 secondsSo that's MCP. Another one is RAG, Retrieval  Augmented Generation,   and RAG that handles factual  knowledge, so it pulls in...
+7:157 minutes, 15 secondsRelevant chunks from our  knowledge database at run time,   which is pretty handy when the  agent needs to look something up.
+7:227 minutes, 22 secondsBut RAG doesn't teach an  agent how to do something. It's reference material. What about another one?
+7:287 minutes, 28 secondsHow about fine tuning? What can that do for us?
+7:337 minutes, 33 secondsWell, fine tuning bakes knowledge  directly into the model's weights.
+7:407 minutes, 40 secondsNow that's something that's  permanent, but it's expensive. And if the model changes the  fine-tuning has to be redone.
+7:467 minutes, 46 secondsNow skills don't really do any of this so  what knowledge do skills bring to agents?
+7:587 minutes, 58 secondsWell skills handle as I mentioned  right up front procedural knowledge.
+8:058 minutes, 5 secondsIt's how to do things in what  order and with what judgment, and because they just files Well,  they can be version control,   they could be easily updated and you  can easily move them between platforms.
+8:198 minutes, 19 secondsNow, in practice, skills will  often use some of these other   forms of knowledge like, well, MCP for example.
+8:278 minutes, 27 secondsSo MCP provides the capability to invoke something   externally and the skill provides the  judgment for when and how to do that.
+8:378 minutes, 37 secondsNow, one more thing to say about skills.
+8:418 minutes, 41 secondsIs that the skill.md format is an open standard,
+8:458 minutes, 45 secondsand it's published at agent skills.io  and that's an Apache 2.0 license project,
+8:568 minutes, 56 secondsand it was adopted across a bunch of AI platforms   like Claude Code and OpenAI  Codex and many other tools.
+9:059 minutes, 5 secondsSo a skill built for one platform works  on any platform that supports this spec.
+Chapter 5: Best practices and safety
+9:119 minutes, 11 secondsNow there's a useful way to think about  skills and it comes from cognitive science. Now humans have distinct types of memory.
+9:199 minutes, 19 secondsThere's semantic memory, which are facts. So Rome is the capital of Italy.
+9:259 minutes, 25 secondsThere's episodic memory, which are experiences. So, uh, I went to Rome last summer.
+9:339 minutes, 33 secondsActually I did, and it was lovely. Uh, and then there's procedural memory, which  are skills like how to ride a scooter on the  
+9:419 minutes, 41 secondsstreets of Rome and live to tell  the tale, which I also did barely.
+9:479 minutes, 47 secondsNow agent architectures are  starting to mirror this.
+9:529 minutes, 52 secondsSo semantic memory, that maps  pretty closely to retrieval,   augmented generation and knowledge bases.
+10:0210 minutes, 2 secondsEpisodic memory. Well, that really maps to conversational. Logs and interaction history  and procedural memory.
+10:1210 minutes, 12 secondsWell, yep, that maps quite nicely to skill files.
+10:2010 minutes, 20 secondsNow, one thing that does need mentioning  is that skills can include executable  
+10:2910 minutes, 29 secondsscripts with access to file systems  and environment variables and API keys.
+10:3710 minutes, 37 secondsThat's what makes them powerful, but  it's also what makes trust so important.
+10:4510 minutes, 45 secondsBecause when an agent runs one of these scripts,   it's typically executing  commands locally on your machine
+10:5310 minutes, 53 secondsand audits have found publicly  available skills frequently   contain bad stuff like prompt injection, bad stuff
+11:0411 minutes, 4 secondslike tool poisoning, bad  stuff like hidden malware. Basically the usual suspects  for any open ecosystem.
+11:1311 minutes, 13 secondsSo, so treat skill installation  the way that any responsible   team treats installing any software dependency,
+11:2111 minutes, 21 secondswhich is to say, review it and understand what  it does before using it on your local machine. So, So where does this leave us?
+11:3011 minutes, 30 secondsWell, skills are procedural memory for AI agents.
+11:3411 minutes, 34 secondsThey're defined in a markdown  file that lives in a folder   that teaches an agent how to do a specific job.
+11:4211 minutes, 42 secondsSkills are conditionally triggered  and they load efficiently through   progressive disclosure and the  format is an open standard.
+11:5211 minutes, 52 secondsSo an agent that already  knows the airspeed velocity   of an unlaid and swallow, African and European, can now also learn how to perform any  repeatable task you define for it.
+12:0512 minutes, 5 secondsSo that's AI agent skills. If you're using them, let me know in the comments.

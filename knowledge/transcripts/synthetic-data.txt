@@ -1,0 +1,55 @@
+Chapter 1: Defining synthetic data
+0:011 second2011 ... Oh, hey there!
+0:055 secondsI was just listing all of the times that my team, Southhampton Football Club, have won the Premier League.
+0:1414 secondsNow, now, I should qualify this by saying that these dates are, sadly, what is known as something called "synthetic data".
+0:2929 secondsWhich is a nice way of saying fake. Sadly, Southampton have never won the Premier League.
+0:3636 secondsSynthetic data is information that is artificially generated rather than produced by events in the real world, which sounds a little, well, worthless.
+0:4444 secondsSo perhaps it would surprise you to learn that synthetic data serves some very real productive purposes and is increasing in popularity.
+0:5454 secondsSo let's discuss, first of all, number one, a definition of what synthetic data actually is.
+Chapter 2: Uses and benefits
+1:041 minute, 4 secondsThen we'll take a look at some uses and some benefits of synthetic data.
+1:131 minute, 13 secondsWhy do you want all of this fake data around? What can it do?
+1:171 minute, 17 secondsThen we'll take a look at number three, some challenges of this whole approach.
+1:251 minute, 25 secondsAnd then number four, we'll take a look at actually how to make some of this data, which is the generation component.
+1:341 minute, 34 secondsThat is all what we're going to talk about here with synthetic data.
+1:361 minute, 36 secondsNow, synthetic data is computer generated and it's derived from existing data sets or from algorithms and models to replicate the properties and characteristics of real world data.
+1:481 minute, 48 secondsAnd it's a broad term.
+1:491 minute, 49 secondsIt covers a variety of processes and techniques from simple data synthesis all the way through to deep learning models.
+1:571 minute, 57 secondsBut why do we need all of this fake data?
+2:012 minutes, 1 secondWell, often the reason is that the real data is either hard to come by or is sensitive confidential information that we can't readily get access to.
+2:112 minutes, 11 secondsSo now I'm talking about things like finance.
+2:152 minutes, 15 secondsSo financial records, those are going to be difficult to get hold of and medical histories as well, things that might be confidential.
+2:242 minutes, 24 secondsSo that really brings us into this idea of talking about what advantages does that bring? Well, there are a number of advantages.
+2:332 minutes, 33 secondsSo one of them is synthetic data is cheap and easy to produce.
+2:412 minutes, 41 secondsAnd it's also has the benefit of being pretty good data, specifically that this data can be perfectly labeled data.
+2:522 minutes, 52 secondsSo it is exactly defined as we need it. And real world data is often neither of these things.
+3:003 minutesBut what possible use is it? Well, that brings us nicely to Section Two: uses and benefits.
+Chapter 3: AI application and examples
+3:073 minutes, 7 secondsSo a primary benefit lies in the data hungry world of artificial intelligence and machine learning.
+3:133 minutes, 13 secondsA model can be trained on plentiful volumes of well labeled synthetic data, with the intention of ultimately transferring the resulting machine learning algorithms to real world data.
+3:243 minutes, 24 secondsAnd according to Gartner, by 2025, we will need 70% less real data to feed this hungry AI pipeline.
+3:373 minutes, 37 secondsNow, synthetic data will provide domain-specific, well labeled, high volume data at a reasonable cost.
+3:443 minutes, 44 secondsAnd using synthetic data, things like fraud detection algorithms can probe trained models for security flaws, and autonomous vehicles can test drive scenarios on road layouts that don't actually exist.
+3:563 minutes, 56 secondsAnd synthetic data can be generated to minimize bias that may exist in real world datasets, helping to make AI models more fair, accurate and trustworthy.
+4:054 minutes, 5 secondsSo this all sounds great. Synthetic data for all. Why even bother with messy real world data at all?
+4:124 minutes, 12 secondsWell, that brings us nicely to to number three: challenges.
+Chapter 4: Challenges and limitations
+4:164 minutes, 16 secondsYou see, synthetic data can't always accurately account for the variety of real world factors that may affect a model's performance.
+4:264 minutes, 26 secondsIt can't replicate the kind of unanticipated events that may occur in real life.
+4:314 minutes, 31 secondsLook, if ten years ago, I generated synthetic data for the next ten winners of the Premier League, not many models would have included Leicester City as winners,.
+4:414 minutes, 41 secondsbut Leicester City did win the Premier League in 2015, despite starting that season with 5000-to-1 odds that they would win the title.
+4:524 minutes, 52 secondsLike they say, real life is often stranger than fiction. So how do you generate synthetic data?
+Chapter 5: Generation and conclusion
+4:594 minutes, 59 secondsWell, the process is surprisingly straightforward.
+5:015 minutes, 1 secondIn a nutshell, you need to define the type of data you require, identify the data sources needed, and then generate the data according to your specifications.
+5:115 minutes, 11 secondsAnd the simplest approach is to use some existing datasets and then manipulate that to create new examples.
+5:185 minutes, 18 secondsSo if we start here with an existing dataset, we can perform some sort of manipulation.
+5:245 minutes, 24 secondsIt might be that we would add some noise into that dataset, or we would transform some of that data to create new data.
+5:355 minutes, 35 secondsThere are also advanced techniques, things like generative adversarial networks, or GANs, that we can use for this, which generate data by learning from existing data.
+5:475 minutes, 47 secondsAnd there are synthetic data generators which use mathematical and statistical methods to generate data that follows specific distributions.
+5:545 minutes, 54 secondsSo synthetic data can be a powerful tool allowing us to generate data that is useful and an accurate approximation of real world data.
+6:036 minutes, 3 secondsBut we do have to be aware of the potential pitfalls and challenges associated with it, particularly when attempting to replicate real world data.
+6:116 minutes, 11 secondsAnd most importantly, don't trust any synthetic data that omits Southampton from a list of future Premier League winners.
+6:206 minutes, 20 seconds2024 ... I mean, you never know.
+6:286 minutes, 28 secondsIf you have any questions, please drop us a line below. And if you want to see more videos like this in the future, please like and subscribe.
+6:366 minutes, 36 secondsThanks for watching.

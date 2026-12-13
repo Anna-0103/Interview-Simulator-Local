@@ -1,0 +1,53 @@
+Chapter 1: Understanding LLM Benchmarks
+0:000 secondsWhat if you were deciding between multiple LLMs to perform a specific task, and you want to find the best one that meets your needs? Using an LLM benchmark can be an option.
+0:1010 secondsLLM benchmarks are standardized frameworks for assessing the performance of LLMs.
+0:1515 secondsThey supply a task that an LLM must accomplish, evaluate the model's performance based on a specific metric, and produce a score based on that metric.
+0:2525 secondsModels can be evaluated on their capabilities, which can include coding, translation, or text summarization.
+0:3333 secondsLLM benchmarks allow us to compare different models to determine the best model for a specific task. They also help us fine tune the model to improve its performance.
+Chapter 2: Components of a Benchmark
+0:4343 secondsNow let's go into the main components of an LLM benchmark. There are three main steps when it comes to executing an LLM benchmark.
+0:5353 secondsThe first step is setting up and preparing the sample data. This is the data that we're actually going to use to test the LLM and evaluate its performance.
+1:021 minute, 2 secondsThis can include things such as text documents or coding problems, or even math problems, depending on the use case.
+1:171 minute, 17 secondsThe second part is actually testing the LLM. Now we're going to test the LLM on the sample data.
+1:251 minute, 25 secondsAnd we can use either a few shot, a zero shot, or a fine tuned approach depending on the use case.
+1:331 minute, 33 secondsThis simply refers to how much data we're going to give the LLM, or how many labeled examples we're going to give the LLM before we test it.
+1:431 minute, 43 secondsAnd now the last and third part, and arguably the most important, is scoring.
+1:481 minute, 48 secondsWe're going to use a metric to determine how the model's output differs or resembles the expected solution.
+1:561 minute, 56 secondsMetrics that are commonly used include accuracy, which measures the number of correct predictions,
+2:062 minutes, 6 secondsrecall, which measures the number of true positives, and perplexity.
+2:132 minutes, 13 secondsThis measures how well a model predicts. Usually one or more of these quantitative metrics are combined.
+2:222 minutes, 22 secondsAnd while this is not an exhaustive list, usually one or more of these quantitative metrics are combined in order to have a comprehensive and more thorough evaluation of the model's performance.
+Chapter 3: Final Score Calculation
+2:342 minutes, 34 secondsOverall, using those metrics we create a score from 0 to 100, which is the final evaluation score for this model.
+Chapter 4: Analogy: Track Team Selection
+2:432 minutes, 43 secondsNow let's look at applying what we've learned about benchmarks to an LLM example.
+2:482 minutes, 48 secondsLet's say that Joe, Susie and Mark are three candidates who all want to join the track team.
+2:552 minutes, 55 secondsIn order to join the track team, they must complete a 200 meter race, a 400 meter race, and an 800 meter race and complete the race within a certain amount of time.
+3:083 minutes, 8 secondsThese three scores will be aggregated to get their final score.
+3:123 minutes, 12 secondsLet's say that Joe is able to complete the 200 meter race, the 400 meter race, and 800 meter, and he gets a score of 100 because he completed all three races.
+3:243 minutes, 24 secondsSusie was able to pass the 200 meter and the 400 meter, but not the 800, and got a score of 66.
+3:333 minutes, 33 secondsUnfortunately for Mark, he was able to pass the 200 meter, but not 400 or 800 and got a score of 33.
+3:433 minutes, 43 secondsLooking at these scores, we can see that based on this benchmark that we've set for the track team candidates, Joe is the best candidate for joining the track team.
+Chapter 5: LLM Selection Example
+3:533 minutes, 53 secondsNow let's look at applying what we've learned about benchmarks to an LLM example. Let's say that we have three LLMs.
+4:004 minutesAnd we want to evaluate and compare all three of these LLMs on a science test.
+4:064 minutes, 6 secondsWe want to determine which model is the best at answering questions on a specific science test, and we're going to use that as a benchmark.
+4:144 minutes, 14 secondsLet's say that we've prepared the data for this benchmark and we've tested all of these LLMS, and we're going to use accuracy as a metric.
+4:224 minutes, 22 secondsAccuracy because it's quite easy to understand.
+4:244 minutes, 24 secondsIt's the number of correct problems answered, so the number of problems that were answered correctly on the test.
+4:324 minutes, 32 secondsLet's say that the first LLM, LLM 1, has an accuracy of 90%,.
+4:394 minutes, 39 secondsBecause its the only metric we're using, we'll just say that the score from 0 to 100 is 90.
+4:454 minutes, 45 secondsLLM 2 has an accuracy of 70%, thus its score is 70.
+4:514 minutes, 51 secondsLLM 3 has an accuracy of 30%, thus its score is 30.
+4:584 minutes, 58 secondsBased on these scores, which are based on the accuracy rate, we can conclude from the accuracy alone
+5:045 minutes, 4 secondsthat LLM 1 is theoretically the best LLM for answering questions on this specific science test.
+Chapter 6: Limitations and Conclusion
+5:135 minutes, 13 secondsHowever, LLM benchmarks can have some limitations.
+5:175 minutes, 17 secondsFor one, they may not be able to accurately capture edge cases or very specific or unusual scenarios.
+5:235 minutes, 23 secondsIn those sorts of cases, an LLM benchmark is actually not specific enough to accurately capture the problem that we are trying to solve.
+5:325 minutes, 32 secondsNumber two, LLM benchmarks can actually be too specific, and they can cause the model to overfit, which is not necessarily a reflection of how the model will perform on new or unseen data.
+5:445 minutes, 44 secondsAnd number three, due to the nature of LLM benchmarks, they have finite lifespans.
+5:505 minutes, 50 secondsIf a model reaches the highest possible score, the benchmark itself will have to be altered.
+5:555 minutes, 55 secondsThis will result in new benchmarks being developed as LLMs grow more advanced.
+6:006 minutesDespite these limitations, LLM benchmarks are a good option for quickly evaluating different models on different types of tasks and fine tuning models for improvement.
+

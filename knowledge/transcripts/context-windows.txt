@@ -1,0 +1,81 @@
+Chapter 1: Understanding context windows
+0:000 secondsIn the context of large language models. What is a context window? Well, it's the equivalent of its working memory.
+0:099 secondsIt determines how long of a conversation the LLM can carry out without forgetting details from earlier in the exchange.
+0:1717 secondsAnd allow me to illustrate this using the scientifically recognized IBU scale that's international blah units.
+0:2525 secondsSo blah here, that represents me sending a prompt to an LLM chatbot. Now the chatbot that returns with a response blah.
+0:4141 secondsRight. And then we continue the conversation. So I say something else and then it responds back to me.
+0:5252 secondsBlah, blah, blah, blah. International blah units.
+0:5858 secondsNow, this box here represents the context window, and in this case, the entire conversation fits within it.
+1:101 minute, 10 secondsNow, that means that when the LLM generated this response here, this blah, it had within its working memory my prompts to the model here and here.
+1:221 minute, 22 secondsAnd it also had the other response that the model had returned to me in order to build this response. All good.
+1:301 minute, 30 secondsNow let's consider a longer conversation. So more blahs. I send my prompt blah.
+1:391 minute, 39 secondsIt then sends me a response. And now we go back and forth with more conversations.
+1:471 minute, 47 secondsI say something. It responds to that. I say one more thing and it responds to that.
+1:561 minute, 56 secondsSo now we have a longer conversation here to deal with.
+2:012 minutes, 1 secondAnd it turns out that this conversation thread is actually longer than the context window of the model.
+2:092 minutes, 9 secondsNow, that means that the blahs from earlier in the conversation are no longer available to the model.
+2:182 minutes, 18 secondsIt has no memory of them when generating new responses.
+2:232 minutes, 23 secondsNow the LLM can do its best to infer what came earlier by looking at the conversation that is within its context window.
+2:322 minutes, 32 secondsBut now the LLM is making educated guesses and that can result in some wicked hallucinations.
+2:392 minutes, 39 secondsSo understanding how the context window works is essential to getting the most out about a LLMs. Let's get into a bit more detail about that now.
+2:492 minutes, 49 secondsNow my producer is telling me that context window size is in fact not measured in IBUs and that I made that up.
+Chapter 2: Tokenization and context size
+2:572 minutes, 57 secondsWe actually measure context windows in something called tokens. So let's describe tokenization.
+3:053 minutes, 5 secondsLet's get into context, length, size, and we're going to talk about the challenges of long context windows.
+3:123 minutes, 12 secondsSo the start, what is a token? Well, for us humans, the smallest unit of information that we use to represent language is a single.
+3:243 minutes, 24 secondsCharacter. So something like a letter or a number or a punctuation mark, something like that.
+3:343 minutes, 34 secondsBut the smallest unit of language that AI models use is called a token.
+3:413 minutes, 41 secondsNow, a token can represent a character as well. But it might also be a part of a word or a whole word or even a short multi-word phrase.
+3:533 minutes, 53 secondsSo, for example, let's consider the different roles played by the letter A. So I'm going to write some sentences and we're going to tokenize them.
+4:024 minutes, 2 secondsLet's start with Martin drove a car.
+4:124 minutes, 12 secondsNow A here is an entire word and it will be represented by a distinct token.
+4:234 minutes, 23 secondsNow, what if we try a different sentence?
+4:244 minutes, 24 secondsSo, Martin is amoral.
+4:314 minutes, 31 secondsNot sure why we would say that, but look, in this case, A is not a word, but it's an addition to moral that significantly changes the meaning of that word.
+4:424 minutes, 42 secondsSo here a moral would be represented by two distinct tokens, a token for A and another token for moral.
+4:544 minutes, 54 secondsAll right. one more.
+4:564 minutes, 56 secondsMartin loves his cat.
+5:035 minutes, 3 secondsNow the A in cat is simply a letter. In a word, it carries no semantic meaning by itself and would therefore not be a distinct token.
+5:145 minutes, 14 secondsThe token here It's just cat. Now, the tool, the converts language, to tokens. It's got a name.
+5:235 minutes, 23 secondsIt's called a tokenizer. And different tokenizer, as might tokenize the same passage of writing differently.
+5:325 minutes, 32 secondsBut kind of a good rule of thumb is that a a regular word in English language is represented by something like 1.5 tokens by the tokenizer.
+5:485 minutes, 48 secondsSo hundred words that might result in 150 tokens. So context windows consist of tokens, but how many tokens are we actually talking about?
+Chapter 3: What fills a context window
+6:006 minutesTo answer that, we need to understand how LLM process tokens in a context window.
+6:086 minutes, 8 secondsNow, transformer models use something called the self attention mechanism.
+6:196 minutes, 19 secondsAnd the self attention mechanism is used to calculate the relationships and the dependencies between different parts of an input like words at the beginning and at the end of a paragraph.
+6:306 minutes, 30 secondsNow self attention mechanism computes vectors of weights in which each weight represents how relevant that token is to the other tokens in the sequence.
+6:396 minutes, 39 secondsSo the size of the context window determines the maximum number of tokens that the model can pay attention to at any one time.
+6:506 minutes, 50 secondsNow, context window size has been rapidly increasing.
+6:546 minutes, 54 secondsSo the first LLMs that I used, they had context windows of around 2000 tokens.
+7:017 minutes, 1 secondThe IBM Granite three model today has a context window of 128,000 tokens, and other models have larger context when they still.
+7:127 minutes, 12 secondsAnd but it almost seems like overkill, doesn't it? I would have to be conversing with a chat bot all day to fill a 128K token window.
+7:237 minutes, 23 secondsWell, actually, it's not necessarily true because there can be a lot of things taking up space within a model's context window.
+7:337 minutes, 33 secondsSo let's take a look at what some of those things could be. Well, one of them is the the user input, the the blah that I sent into the model.
+7:457 minutes, 45 secondsAnd of course, we also have the model responses as well, the blahs that it was sending back,
+7:547 minutes, 54 secondsbut a context window may also contain all sorts of other things as well.
+7:597 minutes, 59 secondsSo most models provide what is called a system prompt. Into the context window.
+8:088 minutes, 8 secondsNow, this is often hidden from the user. But it conditions the behavior of the model, telling it what it can and cannot do.
+8:178 minutes, 17 secondsA user may also choose to attach some documents into their contacts window, or they might put in some source code as well.
+8:288 minutes, 28 secondsAnd that can be used by the LLM to refer to it and its responses.
+8:328 minutes, 32 secondsAnd then supplementary information drawn from external data sources for retrieval augmented generation or RAG, that might be stored within the context window during inference.
+8:458 minutes, 45 secondsSo a few long documents, some snippets of source code, I can quickly fill up a context window.
+8:538 minutes, 53 secondsSo the bigger the context window, the better, right? Well, larger context windows do present some challenges as well.
+Chapter 4: Challenges of long context
+9:029 minutes, 2 secondsWhat sort of challenges?
+9:059 minutes, 5 secondsWell, I think the most obvious one that would have to be compute.
+9:119 minutes, 11 secondsThe compute requirements scale quadratically with the length of a sequence. What does that mean?
+9:189 minutes, 18 secondsWell, essentially, as the number of input tokens doubles, that results in the model needing four times as much processing power to handle it.
+9:329 minutes, 32 secondsNow, remember, as the model predicts, the next token in a sequence. It computes the relationships between the token and every single preceding token in that sequence.
+9:439 minutes, 43 secondsSo as context length increases, more and more computation is going to be required.
+9:499 minutes, 49 secondsNow, long context windows also can negatively affect performance, specifically the performance of the model.
+9:599 minutes, 59 secondsSo like people and LLMs can be overwhelmed by an abundance of extra detail.
+10:0610 minutes, 6 secondsThey can also get lazy and take all sorts of cognitive shortcuts.
+10:1010 minutes, 10 secondsA 2023 paper found that models perform best when relevant information is towards the
+10:1610 minutes, 16 secondsbeginning or towards the end of the input context. And they found that performance degrades when the model must carefully consider the information that is in the middle of long context.
+10:2710 minutes, 27 secondsAnd then finally, we also have to be concerned with a number of safety challenges as well.
+10:3410 minutes, 34 secondsLonger context window might have the unintended effect of presenting a longer attack surface for adversarial prompts,
+10:4110 minutes, 41 secondsa long context length can increase a model's vulnerability to jailbreaking, where malicious content is embedded deep within the input, making it harder for the model safety mechanisms to detect and filter out harmful instructions.
+10:5510 minutes, 55 secondsSo no matter how you measure it with either with IBUs or more accurately, tokens,
+11:0211 minutes, 2 secondsselecting the appropriate number of tokens for a context window involves balancing the need to supply ample information for the model's self attention mechanism.
+11:1311 minutes, 13 secondsWith the increasing demands and performance issues those additional tokens may bring.

@@ -1,0 +1,63 @@
+Chapter 1: Introduction to AI data
+0:000 secondsOver the past year, we can all agree that AI applications have really captured the imagination of everyone.
+0:077 secondsThis groundbreaking technology has really revolutionized how we will be computing now and also in the future.
+0:1414 secondsNow, as I took a deep dive to really understand how what works in the background, it led me to find our topic for today.
+0:2121 secondsWhat is a vector database?
+0:2424 secondsNow let's kind of take a stroll down memory lane, and let's look at some other groundbreaking moments in technology when it comes to the database area here.
+0:3333 secondsFirst, we all know about SQL which stores structured data in tables. Been around for a couple of decades.
+0:4343 secondsI think we're all aware of that and where it's been.
+0:4646 secondsThen came noSQL, which takes unstructured data in the form of documents.
+0:5252 secondsAnd this has been great for a lot of real time web applications, as well as big data - you know that that really came about.
+1:021 minute, 2 secondsAnd then the hit of mobile, when we needed to collapse a lot of these, federate APIs, the graph, which stores data in in nodes, and that's how it formulates a lot of its relationships.
+1:171 minute, 17 secondsWhich really takes us to where we are now with the vector data base, which is naturally all our AI applications.
+1:261 minute, 26 secondsVery, very useful and supplemental to that. So now let's get into the characteristics of a vector data base.
+Chapter 2: Vectors and embeddings
+1:341 minute, 34 secondsAnd when I started my research, I realized there are two major concepts that I had to really get down. The first is what is a vector?
+1:461 minute, 46 secondsAnd the second is what is embedding? And I really going to simplify things now.
+1:561 minute, 56 secondsThink about a vector as an array of data that gets put into the database.
+2:022 minutes, 2 secondsNow any type of complex object you put in, whether it's images, text, documents, they all get represented in some type of numerical value.
+2:112 minutes, 11 secondsSo I'm going to say this as an array. All right.
+2:172 minutes, 17 secondsAnd then at some point, as data scales up, in order to keep the relationships - and naturally keep in mind, you're not only going to have the user data that you put in,
+2:262 minutes, 26 secondsbut this is really going to be a database for a lot of your large language models to be able to store it's save points, it's actual data sets for comparison as we get to the use cases here.
+2:382 minutes, 38 secondsSo the embedding is lots of vectors that are saved in a multidimensional -
+2:472 minutes, 47 secondsI'll abbreviate that there - format what they can then be used as groupings of vectors for data sets that can really start to grow and go from there.
+2:572 minutes, 57 secondsNow, with this understanding of vectors and embeddings, now we have the proper context to really discuss the use cases that really bring this to technology to life.
+Chapter 3: Vector database use cases
+3:083 minutes, 8 secondsNow we have our large language models and we've all interacted with a chatbot in the past.
+3:143 minutes, 14 secondsI think everybody - it's the number one way you've interacted, especially if you've actually used ChatGPT.
+3:213 minutes, 21 secondsAnd the major thing that that uses is a concept called natural language processing. So let's take this from our chatbots.
+3:313 minutes, 31 secondsIt's the number one, I would say, feature that you will see this being used. And it's going to work a lot by taking the context of understanding the semantics of conversation.
+3:423 minutes, 42 secondsWell, that model will be able to leverage a vector database to keep its ever growing database to understand,
+3:493 minutes, 49 secondsa car is similar to a engine, or the relationships between the terms that you have here.
+3:563 minutes, 56 secondsNow also have video and image recognition. We all use these type of applications to build AI art as they call it.
+4:034 minutes, 3 secondsWell, let's say with the voice recognition, the ability to take sound waves or audio file
+4:114 minutes, 11 secondsand be able to represent it as a numerical set of data, and then be able to make comparisons about this equals this particular semantics of speech.
+4:204 minutes, 20 secondsAll right. And then also the last but not least, let's talk about search. Also very important.
+4:264 minutes, 26 secondsWe may have similarity searches, being able to identify certain images. You've all .. We've all interacted with the recommendation engines.
+4:364 minutes, 36 secondsAll right, so search is another big, one here. And we'll just say, the similarities.
+4:434 minutes, 43 secondsAll right, let's just summarize that there.
+4:454 minutes, 45 secondsVery important thing of understanding when I'm searching for what is related to that, those relationships can definitely be represented there.
+4:564 minutes, 56 secondsNow let's get into the benefits of doing this, because naturally, if you did a quick search on the internet, you'll be able to see the ability for you to represent vector data into some of these other databases that I discussed earlier.
+Chapter 4: Benefits of vector databases
+5:085 minutes, 8 secondsSQL databases, NoSQL databases, all right. But you truly get certain great benefits when you use the direct vector databases to do that.
+5:185 minutes, 18 secondsNumber one I would say is flexibility. Now flexibility in the terms to take any type of data,
+5:265 minutes, 26 secondswhether it's docs, images, any type of text, data, speech - you kind of heard a lot of the things I was discussing,
+5:345 minutes, 34 secondsthat all these it doesn't matter what you use and a different type of database, you may have to prepare your data to go in that.
+5:415 minutes, 41 secondsWith a vector database, it's very easy just to throw in or insert a bunch of unstructured data for comparison to see.
+5:495 minutes, 49 secondsNow, once you have data in, be able to ingest any type of data. The second is the scalability.
+6:006 minutesAll right, being able to scale out to millions and billions of data points of vectors that you'll be able to have for comparison.
+6:096 minutes, 9 secondsAnd if you think about this, this is really where the power of a large language models really comes to shine with this extensive database that it has for comparison.
+6:186 minutes, 18 secondsAnd if you wanted to start from scratch with your model, you often have to throw, give it a bunch of training data for it to start to grow and maintain some of his expertise to go.
+6:296 minutes, 29 secondsSo flexibility, the ability to put data in, the ability to scale to millions or billions of data points.
+6:366 minutes, 36 secondsAnd once that data is in, let's not forget the speed and performance of everything here.
+6:446 minutes, 44 secondsBeing able to index a lot of these vectors, these embeddings, being able to query in a low latency mode, since is all in a numerical format, its very easy to, to run queries.
+6:566 minutes, 56 secondsThe large language models to ... if you are in a chatbot and it's trying to take the conversation and compare it out and do some comparison, its going to leverage this vector database to put "save points", if I want to call them that or ...
+7:097 minutes, 9 secondsyou can probably just say like a cache of data that it can use to make that operation go, that algorithm work and whatever the workflow you have, to really perform like it should.
+7:237 minutes, 23 secondsSo this has been vector databases.
+Chapter 5: Integrating vector databases
+7:257 minutes, 25 secondsI'm always an advocate of having your polyglot, meaning that your architecture can have many different types of technologies,
+7:337 minutes, 33 secondsmultiple databases, as a matter of that, you really don't have to always depend on one type of database.
+7:397 minutes, 39 secondsBut one thing we can agree, we're all - you're all technologists like myself. You all are starting to think about how you can infuse AI into your architecture.
+7:497 minutes, 49 secondsWell, I recommend that you take that next step, look at some of the open source technologies for vector databases and get off to the races.
+7:597 minutes, 59 secondsThanks for watching. In the comments below, let us know: have you used vector databases with your AI projects?
+8:078 minutes, 7 secondsAnd as always, please remember to like and subscribe.

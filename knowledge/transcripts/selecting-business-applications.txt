@@ -1,0 +1,33 @@
+Chapter 1: Intro
+0:000 seconds[Music]
+0:022 secondsIn football you have a quarterback, or in proper football you have your playmaker, your #10. Even a curling side has a skipper.
+0:099 secondsIn any team sport there is somebody on the field organizing the approach and calling the shots, ...based on the specific situation in that moment – Xs and Os, 1s and 0s.
+0:1919 secondsWhat’s the right play? Welcome to AI Academy. My name is Nicholas Renotte. I’m the Chief AI Engineer at IBM Client Engineering.
+0:2727 secondsAnd if you think of implementing AI as a sport, that’s my job. I’m the captain. I look at the circumstances of a specific business use case, assess the reality and call the play for the team.
+0:3737 secondsWhat’s the right AI approach to get my clients the win? And winning in business means getting better outcomes and the best return on investment.
+Chapter 2: Why use case matters
+0:4646 secondsGenAI is the hottest topic in business right now. But spoiler alert, it’s not always the right play for every use case. And I’m going to tell you why. Right now the world is hyper-focused on Generative AI.
+0:5959 secondsBut if you’re implanting AI for your business, then you really need to think about your use case and whether it’s right for GenAI,
+1:051 minute, 5 seconds...or whether it’s better suited to another AI technique or tool. Otherwise, you could be calling the wrong play or actively working against your team getting that big win.
+1:141 minute, 14 secondsIn business speak, that means missed opportunity, money lost and brand damage. That’s why it’s so important with AI that you’re implementing it correctly.
+1:231 minute, 23 secondsAnd that starts with matching the business problem to the right tool, technique or solution, AI included. For example, lots of businesses want to generate a financial forecast.
+1:321 minute, 32 secondsBut that’s not typically going to require a GenAI solution, especially when there’s models that can do that for a fraction of the cost.
+1:391 minute, 39 secondsAnd other businesses want to use GenAI for optimization, but there’s other well-established patterns which don’t require as much work.
+1:471 minute, 47 secondsThat’s a really important thing to understand. You need to avoid the temptation to use GenAI where existing tools already work well.
+Chapter 3: Tech to problem to tech
+1:541 minute, 54 secondsNow you do need to be thinking about and investing in GenAI and AI in general. But you need to think about tech to problem and problem to tech.
+2:032 minutes, 3 secondsAnd what I mean by this is that when you have a business problem, you find the right tech to solve it. And if you’ve already invested in GenAI, AI or machine learning technology,
+2:122 minutes, 12 seconds...you explore the use cases that can be addressed, using your existing investments. This is the key to optimizing total cost of ownership and ROI for your AI.
+Chapter 4: Four considerations
+2:212 minutes, 21 secondsWhen you’re figuring all this out and working through which tech to match to what problem, you need to keep four considerations in mind. First, needs.
+2:292 minutes, 29 secondsDo you really need GenAI for this project or can your existing ML or AI technologies do the trick and offer a lower total cost of ownership?
+2:382 minutes, 38 secondsSecond, capabilities. Do you have the right capabilities in place for this? Third, integration.
+2:442 minutes, 44 secondsIf you adopted the technology, how would it work alongside your existing IT stack? And fourth, skills.
+2:512 minutes, 51 secondsDo you have the right mix of skills to take advantage of GenAI here? Ultimately picking the right use case for GenAI, AI and machine learning tools requires paying attention to a lot of moving parts.
+3:023 minutes, 2 secondsYou need to make sure the best technology is solving the right problem. Be on the lookout for repeatable patterns. Consider your existing data architecture and look at what’s happening elsewhere in your business.
+3:113 minutes, 11 secondsAnd you need to do all of these things at the same time. That’s why finding a use case is like making the right call for a play on the field.
+3:183 minutes, 18 secondsYou go out there with all the information you can gather, ...but you need to be prepared to assess conditions on the ground and make changes as you face reality.
+3:253 minutes, 25 secondsThat’s how you win. Check out the AI Academy archives for deep dives into other aspects of AI for Business and watch this space for future episodes.
+3:343 minutes, 34 seconds[Music]
+3:403 minutes, 40 seconds
+

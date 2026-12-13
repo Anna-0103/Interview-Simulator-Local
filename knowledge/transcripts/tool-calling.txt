@@ -1,0 +1,35 @@
+Chapter 1: Introduction to tool calling
+0:000 secondsSo what is tool calling?
+0:011 secondTool calling is a powerful technique where you make the and context aware of real time data such as databases or APIs. Typically used to call in via a chat interface.
+0:1212 secondsSo you would have your client application in one hand, And an LLM team on the other side.
+0:2323 secondsFor your client application, you would send a set of messages together with a tool definition to the LLM so you would have your messages here.
+0:3434 secondsTogether with your list of tools. The LLM then look at both your message and the list of tools as going through recommends a tool you should call.
+0:4646 secondsFrom your client application, you should call this tool and then supply the answer back to the LLM So it is still response will be interpreted by the LLM.
+0:5656 secondsAnd this will either tell you the next tool to call or it will give you any final answer. In your application, you're responsible for creating the tool definition.
+1:081 minute, 8 secondsSo this tool definition includes a couple of things, such as the name of every tool. It also includes a description for the tool.
+1:161 minute, 16 secondsSo this is where you can give additional information about how to use the tool or when to use it And it also includes the input parameters needed to make a tool call.
+1:251 minute, 25 secondsAnd the tools can be anything.
+1:261 minute, 26 secondsSo the tools could be APIs or databases, but it could also be code that you interpret via code interpreter.
+Chapter 2: Tool calling workflow example
+1:381 minute, 38 secondsSo let's look at an example. Assume you want to find the weather in Miami. You might ask the LLM about the temperature in Miami.
+1:491 minute, 49 secondsYou also provide a list of tools. And one of these tools is the weather API. The LLM will look at both your question, which is what is the temperature in Miami?
+2:002 minutesAnd we'll also look at the weather API. And then based on the tool definition for the weather API, it's going to tell you how to call the weather tool.
+2:082 minutes, 8 secondsSo in here it's going to create a tool that you can use right here on this side where you call the API to collect the weather information.
+2:162 minutes, 16 secondsYou would then supply the weather information back to the LLM. So let's say it would be 71 degrees.
+2:222 minutes, 22 secondsThe LLM then we'll look at the tool response and then give the final answer, which might be something in the trends of the weather in Miami is pretty nice. It's 71 degrees.
+2:332 minutes, 33 secondsThis has some downsides. So when you do traditional tool calling, where you have an LLM and a client application, you could see the LLM hallucinate.
+Chapter 3: Limitations of traditional calling
+2:442 minutes, 44 secondsSometimes the LLM can also make up incorrect tool calls. That's why I also want to look at embedded tool calling.
+2:522 minutes, 52 secondsWe just looked at traditional tool calling. A traditional tool calling has its flaws. As I mentioned, The LLM could hallucinate or create incorrect tool calls.
+3:003 minutesThat's why I also want to take a embedded tool calling into account. With a medical calling, you use a library or framework to interact with the LLM and your tool definitions.
+Chapter 4: Embedded tool calling
+3:113 minutes, 11 secondsThe library would be somewhere between your application and the large language model.
+3:203 minutes, 20 secondsIn the library, you would do the dual definition, which you would also execute at all goals. Let's draw a line between these sections here.
+3:283 minutes, 28 secondsSo the library will contain your tool definition. It would also contain the tool execution.
+3:383 minutes, 38 secondsSo when you send the message from your application to the large language model, it will go through the library. So your message could still be what is the temperature in Miami?
+3:513 minutes, 51 secondsThe library will then append the tool definition and send your message together with the tools to the LLM So this will be your message.
+4:004 minutesPlus your list of tools. Instead of sending the tool to call to the application or the user, it will be sent to the library, which will then delete all execution.
+4:114 minutes, 11 secondsAnd this way the library will provide you with the final answer, which could be at 71 degrees in Miami.
+4:184 minutes, 18 secondsWhen you use embedded tool calling, the LLM will no longer hallucinate as the library to help you with it's tool calling or the embedded tool calling is going to take care of the total execution.
+4:284 minutes, 28 secondsAnd we'll retry the two calls in case it's needed. So in this video, we looked at both traditional tool calling and also embedded tool calling,
+4:354 minutes, 35 secondswhere a specially embedded tool calling will help you to prevent hallucination or help you with the execution of tools, which could be APIs, databases or code.

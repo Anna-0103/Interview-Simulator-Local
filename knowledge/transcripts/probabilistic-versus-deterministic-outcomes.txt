@@ -1,0 +1,77 @@
+Chapter 1: Introduction
+0:000 secondsBoth business rules and AI agents are ways to automate a decision.
+0:055 secondsSo maybe that's to approve a refund or maybe to flag a transaction, but they go about this in different ways.
+0:1212 secondsSo my question to you is this. Have AI agents superseded business rules or do they both have their place?
+0:2323 secondsAnd what's the difference between these things anyway? Well, let's start with business rules.
+Chapter 2: Rules vs. Agents
+0:2929 secondsAnd business rules run in a business rules engine.
+0:3535 secondsThat has logic that a person wrote down explicitly, a person like me. So here's a business rule.
+0:4343 secondsWe could say, if we have an order that is less than 30 days old, and we also have a condition here, which is the item.
+0:5959 secondsWas not marked as a final sale.
+1:051 minute, 5 secondsSo if and, and we've got a then, the then is we would actually approve the refund.
+1:161 minute, 16 secondsThat is a business rule and that rule has conditions and an action.
+1:231 minute, 23 secondsNow an AI agent doesn't necessarily work from rules that are written down.
+1:281 minute, 28 secondsIt works a bit differently because with an AI agent you give it a goal and you give it some context of the situation and you also give it access to some tools that it's allowed to call.
+1:441 minute, 44 secondsAnd the agent works out the steps itself.
+1:471 minute, 47 secondsSo instead of providing rules for a refund it's more like hey here's the customer and here's the order policy and here's the customer's order history.
+2:002 minutesNow you sort it out Mr. AI agent, it's up to you. So which one should be making the decision?
+2:082 minutes, 8 secondsWell, one thing about a rules engine is you get a consistent and predictable answer. It checks against conditions, against facts.
+Chapter 3: Deterministic vs. Probabilistic
+2:172 minutes, 17 secondsSo if the fact is that an order let's say is 12 days old, that's a fact.
+2:252 minutes, 25 secondsAnd if there is a fact that the order was not marked as a final sale, well then the condition comes from the rule.
+2:342 minutes, 34 secondsIt's under 30 days, it was not a final sale, both are true. So the rule resolves as approve this condition, approve the refund.
+2:462 minutes, 46 secondsThere's not any guesswork here because it's simple boolean logic.
+2:492 minutes, 49 secondsThe order is either under 30 days or it is not and that's what deterministic means,
+2:572 minutes, 57 secondsthe output is a fixed function of the input and business rules are deterministic.
+3:043 minutes, 4 secondsNow AI agents don't work like this because they are built with large language models and we know that a large language model predicts next tokens.
+3:173 minutes, 17 secondsSo given the order and the policy and the goal, the model works out a response from patterns that it's picked up in training and it's doesn't necessarily fix on one final answer.
+3:293 minutes, 29 secondsIt's working from a probability distribution over possible responses and picking from it.
+3:363 minutes, 36 secondsSo for something like this, approve is still the most likely outcome, but deny as an outcome still has some probability as well.
+3:453 minutes, 45 secondsAnd that makes AI agents probabilistic. Whereas the rule engines evaluates a fixed condition.
+3:533 minutes, 53 secondsThe agent picks from a range of likely answers, which is why you can run the same request twice and get different calls. So that's the split.
+4:024 minutes, 2 secondsRules engine, deterministic, the agent, probabilistic. So when to use each one?
+Chapter 4: Choosing the right method
+4:094 minutes, 9 secondsWell, business rules are used when the decision is well-defined, meaning you can define the logic ahead of time.
+4:184 minutes, 18 secondsSo the refund policies are pretty good example of that. But then so is something like a loan eligibility check or an insurance pricing tier.
+4:274 minutes, 27 secondsAnything where the inputs are structured and you already know what the answer should be. And then in regulated work, there's another reason as well.
+4:384 minutes, 38 secondsThe rule that was processed is by its very definition, also the explanation. A rules engine points at the exact condition that triggered the decision.
+4:474 minutes, 47 secondsSo that is great for audits. And there's also determinism which helps with testing.
+4:544 minutes, 54 secondsEach branch can be unit tested and it will behave the same way in production.
+5:005 minutesIt also runs without a model call so there is no AI inference cost. So there's lots of advantages here to business rules.
+5:095 minutes, 9 secondsNow AI agents are for when the logic cannot be written down ahead of time because the result all depends upon understanding the context of a situation.
+5:215 minutes, 21 secondsNow the input can be messy or it can be unstructured or maybe there's just a case that nobody anticipated. So should a refund actually be approved?
+5:305 minutes, 30 secondsIf it turns out I sent back my order of dumbbells for being too heavy, which is arguably the point of dumbbells.
+5:405 minutes, 40 secondsThat sort of thing is the wheelhouse of AI agents judgment, judging the merits of a reason for a return.
+5:495 minutes, 49 secondsThat's not really something that's easily captured in deterministic pre-defined rules. So look, that's the the trade-off.
+5:585 minutes, 58 secondsA rules engine only handles what was anticipated.
+6:036 minutes, 3 secondsIt will struggle to handle an input that nobody has a rule for, whereas an agent will generalize because it's working from patterns instead of a fixed branch.
+6:146 minutes, 14 secondsSo back to the question we started with. Have AI agents superseded business rules?
+Chapter 5: Building hybrid systems
+6:206 minutes, 20 secondsWell, in a lot of real systems, the answer is actually to run the two together. It's just a hybrid approach where you end up using both.
+6:306 minutes, 30 secondsSo let's fill in this flow with a hybrid solution so we can see what it might look like.
+6:376 minutes, 37 secondsSo at the top here we start with the request which has come In.
+6:446 minutes, 44 secondsAnd the first thing in the process flow is we're going to navigate to the rules engine.
+6:526 minutes, 52 secondsSo we'll come down to here. Now why rules first and not an agent first?
+6:596 minutes, 59 secondsWell, because rules are comparatively cheap and they're quick to run.
+7:047 minutes, 4 secondsSo the rules engines checks the request against the policy and then it will determine an action, basically what we should do.
+7:137 minutes, 13 secondsSo the order is 12 days old, it's not a final sale. That would mean it's under the auto approve limit.
+7:197 minutes, 19 secondsAnd we are going to go down here to the final decision.
+7:257 minutes, 25 secondsAnd that final decision will be to approve that request. That's nice and easy.
+7:347 minutes, 34 secondsAnd if something is clearly outside of the policy, then instead of approving that request, we would decline the request. But that's the decision right there.
+7:427 minutes, 42 secondsWe're basically done. And most refunds and decisions are gonna be clear cut like this.
+7:497 minutes, 49 secondsIt's only when the rules can't decide that the request instead will go down this pass where it will be escalated and it's escalated to an AI agent.
+8:038 minutes, 3 secondsAnd there's usually a couple of reasons for that kind of escalation. Now the first is that the data itself is going to need some additional work.
+8:138 minutes, 13 secondsSo a rule needs clean structured facts to check like an order age or a final sale flag, but plenty of refund requests they're going to turn up with data that's not all that clean.
+8:248 minutes, 24 secondsThey're going have a bunch of unstructured input like a a paragraph of free text or maybe a picture.
+8:338 minutes, 33 secondsRules engines they by and large work best with structured data, and the agent can also make use of tools as well.
+8:428 minutes, 42 secondsNow it might call a vision model to look at that photo of a defective blender or to to query the order system for the customer's purchase history for example,
+8:518 minutes, 51 secondsbut the agent will work out which tools the situation calls for and in which order those tools should be called and it does this without being scripted in advance.
+9:039 minutes, 3 secondsSo at that point an agent can recommend a decision of its own, but it might not get the final word because its recommendation is then going to go down
+Chapter 6: Implementation and conclusion
+9:149 minutes, 14 secondsto a set of deterministic guardrails where it will then be evaluated.
+9:219 minutes, 21 secondsSo a guardrail might specify where anything the agent green lights above a certain threshold should actually route somewhere else.
+9:289 minutes, 28 secondsIt should go first of all to this box here which is human in the loop before the final decision is ultimately reached.
+9:399 minutes, 39 secondsIt's under a certain threshold it can go directly to the decision. So we have the potential to check the agent's judgment with a real person in situations where the stakes are highest.
+9:519 minutes, 51 secondsSo no, agents have not superseded hard-coded business rules,
+9:579 minutes, 57 secondsbut they can work pretty well with them particularly when the data is messy or when we need judgment or where tool calling can expand the context.
+10:0810 minutes, 8 secondsUltimately, the two together can help make better decisions.

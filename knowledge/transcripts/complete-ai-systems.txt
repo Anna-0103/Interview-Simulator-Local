@@ -1,0 +1,83 @@
+Chapter 1: Introduction to AI stack
+0:000 secondsWhether you're building an experimental prototype for your own personal use, or creating an application to power an entire organization, there are key components of the AI technology stack
+0:1212 secondsthat you must get right to build AI systems that can do more than just generate answers but solve real, meaningful problems. Say, for instance, I'm building an AI-powered application to help drug
+0:2222 secondsdiscovery researchers understand and analyze the latest scientific papers in their domain. Maybe it
+0:2828 secondsstarts with a model that I recently heard about that is supposed to be better
+0:3535 secondsat highly complex tasks like that of a PhD researcher. Model is an important layer of the
+0:4141 secondsstack, but it's just one piece of the puzzle. There's also the infrastructure that that model
+Chapter 2: Infrastructure layer
+0:4848 secondswill run on, because not all LLMs, large language models, can run on
+0:5454 secondsstandard enterprise CPU-based servers, and not all are small enough to run on a laptop. So it
+1:011 minute, 1 secondmatters what infrastructure you have access to and how you choose to deploy it. Next is data
+Chapter 3: Data layer
+1:081 minute, 8 secondsbecause in this example, the whole point is to help scientists understand the latest papers in
+1:141 minute, 14 secondstheir field. And models typically have a knowledge cutoff date. So if we want to talk about papers from, say, the past three months, that means we have to provide the AI system with extra data.
+1:261 minute, 26 secondsThat will be the data layer. Next would be the orchestration layer. Because to do
+Chapter 4: Orchestration layer
+1:331 minute, 33 secondsa complex task like this probably is going to require more than simply providing a large prompt
+1:401 minute, 40 secondsinto the AI system and getting an output, a single output, out. Instead, we'll want to break that user
+1:451 minute, 45 secondsquery up into different parts. Help um, plan how the AI solution is going to actually
+1:531 minute, 53 secondstackle this problem, what data it needs, and then do the summarization and creating an answer and
+1:591 minute, 59 secondsmaybe even review that answer. Finally is the application layer. And this is because at the
+Chapter 5: Application layer
+2:062 minutes, 6 secondsend of the day, there's a user using this tool. So there will have to be an interface that defines what the inputs will be and what the outputs will be. It might not be as simple as text in and text
+2:162 minutes, 16 secondsout. And there's also the issue of integrations. So, will the actual results of this be something
+2:212 minutes, 21 secondsthat's integrated into other tools that this user uses? It's important to understand
+2:282 minutes, 28 secondsall the layers of the AI stack, whether you're building a solution from scratch or using
+2:342 minutes, 34 secondssolutions which might manage several of these layers for you as a service. This is because
+2:392 minutes, 39 secondsacross the stack, from the hardware, all the way up to the user interface level, the choices you make
+2:452 minutes, 45 secondswill have important implications on your solution's quality, itsspeed, its cost and its
+2:512 minutes, 51 secondssafety. When it comes to infrastructure, LLMs generally require AI-specific hardware,
+Chapter 6: Deployment options
+2:582 minutes, 58 secondsspecifically GPUs, and these can be deployed in one of three ways. The first would be on premise, that is, assuming you have the means and resource to buy this kind of infrastructure yourself.
+3:123 minutes, 12 secondsSecond option would be cloud, and that would allow you to rent this capacity and be able to scale it
+3:183 minutes, 18 secondsup or down as needed. Finally would be local, which usually means on your
+3:253 minutes, 25 secondslaptop. Not all lap ... laptops can support LLMs of different sizes, but there are certainly LLMs on the smaller end of the range that can be run on the kind of GPUs available in a standard laptop.
+3:373 minutes, 37 secondsThe next layer is models. So AI builders have plenty of choice when it comes to what model they
+Chapter 7: Model selection
+3:443 minutes, 44 secondscan use. One dimension to consider is whether the model is open
+3:513 minutes, 51 secondsversus proprietary. Another dimension is the model
+3:573 minutes, 57 secondssize. So we have large language models; we also have small language models that might
+4:044 minutes, 4 secondsbe lighter weight and able to fit on more lightweight hardware,uh, but might not have exactly
+4:114 minutes, 11 secondsthe same thinking capacity as a large language model and instead be specialized for more specific things. Finally is specialization.
+4:264 minutes, 26 secondsWhich sometimes goes hand in hand with size. Some models might perform better on things like
+4:314 minutes, 31 secondsreasoning or tool calling or generating code. Others might have different language strengths
+4:374 minutes, 37 secondsthan others. There are plenty of new models over 2 million already in model
+4:444 minutes, 44 secondscatalogs, like Hugging Face that can serve any mix of these different needs that an AI builder might
+4:504 minutes, 50 secondshave. The next layer of the stack is data. This breaks up into a few different components, so the first would be data sources themselves to supplement the model's knowledge.
+Chapter 8: Data pipelines and RAG
+5:055 minutes, 5 secondsThis could also include the pipelines to do any processing,
+5:125 minutes, 12 secondspre-processing, post-processing of that data, as well as vector
+5:185 minutes, 18 secondsdatabases you may use. Or retrieval systems,
+5:255 minutes, 25 secondsalso known as RAG. Vector databases is the step where that external data is actually vectorized
+5:325 minutes, 32 secondsinto embeddings that are saved so your model can retrieve that context more quickly and augment it with this additional knowledge that the base model does not have. That's important because base
+5:425 minutes, 42 secondsmodels are usually trained on publicly available information, which might not always be complete to
+5:475 minutes, 47 secondsaccomplish the task that you have. You might need to supplement with additional data. The next layer
+Chapter 9: Orchestration techniques
+5:535 minutes, 53 secondsis orchestration, because building an AI system that does something more complex than
+6:006 minutesjust generating text or answering questions requires breaking the initial user input down
+6:066 minutes, 6 secondsinto smaller tasks. Those can start with things like thinking,
+6:136 minutes, 13 secondsusing the model's reasoning ability to plan out how it will tackle the problem. That
+6:206 minutes, 20 secondscan also include things like execution, where the model does tool calling
+6:276 minutes, 27 secondsor function calling, as well as steps like
+6:336 minutes, 33 secondsreviewing, where an LLM can actually provide its own critique of the initial generated
+6:406 minutes, 40 secondsresponses and initiate feedback loops to even improve those responses. This layer
+6:476 minutes, 47 secondsis very quickly evolving, with new protocols like MCP and new architectures for how to best orchestrate increasingly complex tasks.
+6:566 minutes, 56 secondsNext is the application layer, so the most widely used AI systems do follow a pretty simple design of text in and text
+Chapter 10: Application design and usage
+7:067 minutes, 6 secondsout. But as we use these tools in our work in life, there are important features that become critical for the actual usability of AI and these factors make up the application layer.
+7:177 minutes, 17 secondsFirst factor is interfaces.
+7:237 minutes, 23 secondsThe most classic interface is text in and text out,
+7:287 minutes, 28 secondsbut there are other modalities that can be very valuable for certain tasks too, like image, audio,
+7:387 minutes, 38 secondsnumerical data sets, and plenty of other custom data formats.
+7:447 minutes, 44 secondsAlso, in the interface, it's really important to keep in mind the ability to do things like revisions or
+7:517 minutes, 51 secondscitations so that when the user sees what the model comes up with, they have the ability to edit
+7:587 minutes, 58 secondsthat or inquire on it further. The second consideration is integrations, and that
+8:058 minutes, 5 secondscomes both in the form of integrations, of allowing other tools that the user uses to
+8:128 minutes, 12 secondsactually send inputs to the AI system, or to take the
+8:198 minutes, 19 secondsmodel outputs and automate how that gets integrated into some of the tools that they use
+8:258 minutes, 25 secondsin their day-to-day work. All together, these layers of the AI stack, from the
+8:328 minutes, 32 secondshardware to the models, the data you use, how you orchestrate it, and the application and the
+8:378 minutes, 37 secondsusability of it, matter because when we have a clear understanding of how they fit together, we
+8:438 minutes, 43 secondscan see what's truly possible and make practical choices to design AI systems that are reliable, effective and aligned to our real-world needs.
+

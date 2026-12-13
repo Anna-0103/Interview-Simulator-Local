@@ -1,0 +1,93 @@
+Chapter 1: From models to systems
+0:000 seconds2024 will be the year of AI agents. So what are AI agents?
+0:055 secondsAnd to start explaining that, we have to look at the various shifts that  we're seeing in the field of generative AI.
+0:1010 secondsAnd the first shift I would like to talk  to you about is this move from monolithic models to compound AI systems.
+0:2626 secondsSo models on their own are limited by the data they've been trained on.
+0:3131 secondsSo that impacts what they know about the world and what sort of tasks they can solve.
+0:4040 secondsThey are also hard to adapt.
+0:4242 secondsSo you could tune a model, but it would take  an investment in data, and in resources.
+0:5151 secondsSo let's take a concrete example  to illustrate this point.
+0:5555 secondsI want to plan a vacation for this summer, and I want to know how many vacation days are at my disposal.
+1:061 minute, 6 secondsWhat I can do is take my query, feed that into a model that can generate a response.
+1:191 minute, 19 secondsI think we can all expect that this answer will be incorrect, because the model doesn't know who I am and does not have access  to this sensitive information about me.
+1:301 minute, 30 secondsSo models on their own could be useful for a  number of tasks, as we've seen in other videos.  So they can help with summarizing documents,
+1:381 minute, 38 secondsthey can help me with creating first drafts for emails and different reports I'm trying to do.
+1:431 minute, 43 secondsBut the magic gets unlocked when I start building systems around the model and actually take the model and  integrate them into the existing processes I have.
+1:521 minute, 52 secondsSo if we were to design a system to solve this, I would have to give the model access to the  database where my vacation data is stored.
+2:032 minutes, 3 secondsSo that same query would get  fed into the language model.  The difference now is the model would  be prompted to create a search query,  
+2:132 minutes, 13 secondsand that would be a search query that  can go into the database that I have.  So that would go and fetch the information  from the database, output an answer,  
+2:232 minutes, 23 secondsand then that would go back into the  model that can generate a sentence to answer, so, "Maya, you have ten days  left in your vacation database."
+2:332 minutes, 33 secondsSo the answer that I would get here would be correct.  This is an example of a compound AI system,
+2:452 minutes, 45 secondsand it recognizes that certain problems are better solved when you apply the principles of system design.
+2:552 minutes, 55 secondsSo what does that mean? By the term "system", you can understand there's multiple components. So systems are inherently modular.
+Chapter 2: Understanding AI components
+3:043 minutes, 4 secondsI can have a model, I can choose between tuned models, large language models, image generation models, but also I have programmatic components that can come around it.
+3:153 minutes, 15 secondsSo I can have output verifiers.
+3:183 minutes, 18 secondsI can have programs that can that can take  a query and then break it down to increase the chances of the answer being correct.
+3:253 minutes, 25 secondsI can combine that with searching databases. I can combine that with different tools.
+3:303 minutes, 30 secondsSo when we talking about a system approaches, I can break down what I desire my program to do and pick the right components to be able to solve that.
+3:403 minutes, 40 secondsAnd this is inherently easier to solve for than tuning a model. So that makes this much faster and quicker to adapt.
+3:543 minutes, 54 secondsOkay, so the example I use below, is an example of a compound AI system.
+4:004 minutesYou also might be popular with retrieval augmented generation (RAG), which is one of the most popular  and commonly used compound AI systems out there.
+4:114 minutes, 11 secondsMost RAG systems and the example I  use below are defined in a certain way. 
+4:184 minutes, 18 secondsSo if I bring a very different query, let's  ask about the weather in this example here.  It's going to fail because this the path  that this program has to follow is to always search my vacation policy database.
+4:324 minutes, 32 secondsAnd that has nothing to do with the weather.
+4:344 minutes, 34 secondsSo when we say the path to answer a query, we are talking about something called  the control logic of a program.
+4:434 minutes, 43 secondsSo compound AI systems, we said   most of them have programmatic control logic.
+4:494 minutes, 49 secondsSo that was something that I defined myself as the human. Now let's talk about, where do agents come in?
+5:005 minutesOne other way of controlling the logic  of a compound AI system is to put a large language model in charge,
+5:075 minutes, 7 secondsand this is only possible because   we're seeing tremendous improvements in the capabilities of reasoning   of large language models.
+Chapter 3: Rise of reasoning agents
+5:155 minutes, 15 secondsSo large language models, you  can feed them complex problems and you can prompt them to break them down  and come up with a plan on how to tackle it.
+5:235 minutes, 23 secondsAnother way to think about it is, on one end of the spectrum,  I'm telling my system to think fast, act as programmed, and don't deviate  from the instructions I've given you.
+5:345 minutes, 34 secondsAnd on the other end of the spectrum, you're designing your system to think slow.
+5:405 minutes, 40 secondsSo, create a plan, attack each part of the plan, see where you get stuck, see if you need to readjust the plan.
+5:475 minutes, 47 secondsSo I might give you a complex question, and if you would just give me the  first answer that pops into your head, very likely the answer might be wrong,
+5:555 minutes, 55 secondsbut you have higher chances of success  if you break it down, understand where you need external help to  solve some parts of the problem, and maybe take an afternoon to solve it.
+6:056 minutes, 5 secondsAnd when we put a LLMs in charge of the logic, this is when we're talking  about an agentic approach.
+6:136 minutes, 13 secondsSo let's break down the components of LLM agents. The first capability is the ability to reason, which we talked about.
+Chapter 4: Core capabilities of agents
+6:246 minutes, 24 secondsSo this is putting the model at the core of how problems are being solved. The model will be prompted to come up with a plan  and to reason about each step of the process along the way.
+6:356 minutes, 35 secondsAnother capability of agents is the ability to act. And this is done by external programs  that are known in the industry as tools.
+6:456 minutes, 45 secondsSo tools are external pieces of the program, and the model can define when to call them  and how to call them in order to best execute the  solution to the question they've been asked.
+6:566 minutes, 56 secondsSo an example of a tool can be search, searching the web, searching a database at their disposal.
+7:037 minutes, 3 secondsAnother example can be a  calculator to do some math.  This could be a piece of program code  that maybe might manipulate the database. 
+7:137 minutes, 13 secondsThis can also be another language model that  maybe you're trying to do a translation task,   and you want a model that can be able to do that.
+7:217 minutes, 21 secondsAnd there's so many other possibilities of what can do here. So these can be APIs.
+7:257 minutes, 25 secondsBasically any piece of external program  you want to give your model access to.  Third capability, that is  the ability to access memory.  And the term "memory" can mean a couple of things.
+7:377 minutes, 37 secondsSo we talked about the models thinking through the program kind of how you think out loud  when you're trying to solve through a problem.
+7:457 minutes, 45 secondsSo those inner logs can be stored and can be  useful to retrieve at different points in time. 
+7:517 minutes, 51 secondsBut also this could be the history of  conversations that you as a human had   when interacting with the agent. And that would allow to make the experience   much more personalized.
+8:018 minutes, 1 secondSo the way of configuring agents,   there's many are ways to approach it.
+8:058 minutes, 5 secondsOne of the more most popular ways of going about it is through something called ReACT, which, as you can tell by the name, combines the reasoning and act components of LLM agents.
+8:188 minutes, 18 secondsSo let's make this very concrete. What happens when I configure a REACT agent?
+8:238 minutes, 23 secondsYou have your user query that gets fed into a model. So an alarm the alarm is given a prompt. 
+8:318 minutes, 31 secondsSo the instructions that's given is don't  give me the first answer that pops to you. 
+8:378 minutes, 37 secondsThink slow planning your work. And then try to execute something. 
+Chapter 5: Implementing react agents
+8:448 minutes, 44 secondsTried to act. And when you want to act, you can define whether.  If you want to use external tools to  help you come up with the solution. 
+8:538 minutes, 53 secondsOnce you get you call a  tool and you get an answer.  Maybe it gave you the wrong answer  or it came up with an error.  You can observe that. So the alarm would observe. 
+9:029 minutes, 2 secondsThe answer would determine if it does answer the  question at hand, or whether it needs to iterate  
+9:089 minutes, 8 secondson the plan and tackle it differently. Up until I get to a final answer. 
+9:179 minutes, 17 secondsSo let's go back and make  this very concrete again.  Let's talk about my vacation example. And as you can tell, I'm really excited  
+9:259 minutes, 25 secondsto go on one, so I want to take  the rest of my vacation days.  I'm planning to go on to Florida next month. 
+9:329 minutes, 32 secondsI'm planning on being outdoors  a lot and I'm prone to burning.  So I want to know what is the number of two ounce  sunscreen bottles that I should bring with me? 
+9:439 minutes, 43 secondsAnd this is a complex problem. So there's a first thing.  There's a number of things to plan. One is how many vacation days   are my planning to take? And maybe that is information  
+9:529 minutes, 52 secondsthe system can retrieve from its memory. Because I asked that question before.  Two is how many hours do I plan to be in the sun? I said, I plan to be in there a lot,  
+10:0110 minutes, 1 secondso maybe that would mean looking into the weather  forecast, for next month in Florida and seeing  
+10:0610 minutes, 6 secondswhat is the average sun hours that are expected. Three is trying maybe going to a public health  
+10:1310 minutes, 13 secondswebsite to understand what is the recommended  dosage of sunscreen per hour in the sun.  And then for doing some math, to be able  to determine how much of that sunscreen  
+10:2210 minutes, 22 secondsfits into two ounce bottles. So that's quite complicated.  But what's really powerful here is  there's so many paths that can be  
+10:2910 minutes, 29 secondsexplored in order to solve a problem. So this makes the system quite modular.  And I can hit it with much more complex problems. So going back to the concept of compound AI  
+10:4010 minutes, 40 secondssystems, compound AI systems are here to stay. What we're going to observe this year is that   they're going to become more agent tech. The way I like to think about it is  
+10:4910 minutes, 49 secondsyou have a sliding scale of AI autonomy. And you would the person defining the system  
+11:0211 minutes, 2 secondswould examine what trade offs they want in terms  of autonomy in the system for certain problems,  
+11:0911 minutes, 9 secondsespecially problems that are narrow, well-defined. So you don't expect someone to ask them about the   weather when they need to ask about vacations. So a narrow problem set. 
+11:1911 minutes, 19 secondsYou can define a narrow system like this one. It's more efficient to go the programmatic   route because every single query  will be answered the same way. 
+11:2711 minutes, 27 secondsIf I were to apply the genetic approach here, there might be unnecessarily   looping and iteration. So for narrow problems, pragmatic approach can  
+11:3611 minutes, 36 secondsbe more efficient than going the generic route. But if I expect to have a system, accomplish very  
+11:4311 minutes, 43 secondscomplex tasks like, say, trying to solve  GitHub issues independently, and handle  
+11:5011 minutes, 50 secondsa variety of queries, a spectrum of queries. This is where an agent de Groot can be helpful,   because it would take you too much effort to  configure every single path in the system. 
+11:5911 minutes, 59 secondsAnd we're still in the early days of agent systems.  We're seeing rapid progress when you combine the  effects of system design with a genetic behavior. 
+12:0812 minutes, 8 secondsAnd of course, you will have a human in the  loop in most cases as the accuracy is improving.  I hope you found this video very useful, and  please subscribe to the channel to learn more.
+Chapter 6: Future of agentic systems
